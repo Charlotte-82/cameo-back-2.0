@@ -34,7 +34,6 @@ class WorkshopService {
         if ($success) {
             $idWorkshop = $this->conn->lastInsertId();
 
-        // Créer une entrée dans 'reservable'
         $stmt2 = $this->conn->prepare("
             INSERT INTO reservable (type, related_id) VALUES (?, ?)");
         $stmt2->execute(['workshop', $idWorkshop]);
@@ -50,33 +49,26 @@ class WorkshopService {
     }
 
     public function delete(int $id): array {
-    // Démarre une transaction pour garantir l'intégrité des données
     $this->conn->beginTransaction();
 
     try {
-        // Étape 1 : Supprimer les réservations liées
-        // On récupère d'abord l'ID de la table 'reservable' pour cet événement
         $stmt_get_reservable = $this->conn->prepare("SELECT id_reservable FROM reservable WHERE type = 'workshop' AND related_id = ?");
         $stmt_get_reservable->execute([$id]);
         $reservable_id = $stmt_get_reservable->fetchColumn();
 
-        // Si une entrée 'reservable' existe, on supprime les réservations
         if ($reservable_id) {
             $stmt_delete_reservations = $this->conn->prepare("DELETE FROM reservation WHERE reservable_id = ?");
             $stmt_delete_reservations->execute([$reservable_id]);
         }
 
-        // Étape 2 : Supprimer l'entrée de la table 'reservable'
         $stmt_delete_reservable = $this->conn->prepare("DELETE FROM reservable WHERE type = 'workshop' AND related_id = ?");
         $stmt_delete_reservable->execute([$id]);
         $deletedReservableCount = $stmt_delete_reservable->rowCount();
 
-        // Étape 3 : Supprimer l'événement lui-même
         $stmt_delete_workshop = $this->conn->prepare("DELETE FROM workshop WHERE id_workshop = ?");
         $stmt_delete_workshop->execute([$id]);
         $deletedWorkshopCount = $stmt_delete_workshop->rowCount();
 
-        // Si tout s'est bien passé, on valide la transaction
         $this->conn->commit();
 
         return [
@@ -86,7 +78,6 @@ class WorkshopService {
         ];
 
     } catch (PDOException $e) {
-        // En cas d'erreur, on annule la transaction
         $this->conn->rollBack();
         error_log("Erreur de suppression transactionnelle : " . $e->getMessage());
         return [

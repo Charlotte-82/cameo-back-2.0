@@ -22,7 +22,6 @@ if (isset($_SERVER["CONTENT_TYPE"]) && strpos($_SERVER["CONTENT_TYPE"], "applica
 
 $files = $_FILES ?? [];
 
-// Analyse de l'URI
 $uri = $_SERVER['REQUEST_URI'];
 $scriptName = $_SERVER['SCRIPT_NAME'];
 $path = str_replace(dirname($scriptName), '', $uri);
@@ -31,16 +30,13 @@ $segments = explode('/', trim($path, '/'));
 
 $params = [];
 
-// /media/123 → id
 if (isset($segments[1]) && is_numeric($segments[1])) {
     $params['id'] = (int)$segments[1];
 }
-// /media/latest → latest
 elseif (isset($segments[1]) && $segments[1] === 'latest') {
     $params['latest'] = true;
 }
 
-// Supprimer un média
 if ($method === 'DELETE' && isset($params['id'])) {
     try {
         $result = $service->delete($params['id']);
@@ -53,7 +49,6 @@ if ($method === 'DELETE' && isset($params['id'])) {
     exit;
 }
 
-// Exécuter le contrôleur
 try {
     $controller->handleRequest($method, $params, $body, $files);
 } catch (Exception $e) {

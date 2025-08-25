@@ -1,10 +1,5 @@
 <?php
 
-// require 'vendor/autoload.php';
-
-// $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
-// $dotenv->load();
-
 $cors_origin = $_ENV['CORS_ORIGIN'] ?? '';
 
 if (!empty($cors_origin)) {

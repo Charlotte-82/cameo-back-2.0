@@ -102,14 +102,12 @@ private function getReservableId(string $type, int $relatedId): ?int {
 
             if (!$activity || $activity['places'] < $placesCount) {
                 $this->conn->rollBack();
-                return false; // Pas assez de places
+                return false;
             }
-
-            // 4. Créer la réservation
+            
             $stmt = $this->conn->prepare("INSERT INTO reservation (reservable_id, user_id, places_count, guest_firstname, guest_lastname) VALUES (?, ?, ?, ?, ?)");
             $stmt->execute([$reservableId, $userId, $placesCount, $guestFirstname, $guestLastname]);
 
-            // 5. Mettre à jour le nombre de places disponibles
             $stmt = $this->conn->prepare("UPDATE {$table} SET places = places - ? WHERE {$idColumn} = ?");
             $stmt->execute([$placesCount, $relatedId]);
 
@@ -143,7 +141,6 @@ private function getReservableId(string $type, int $relatedId): ?int {
         $this->conn->beginTransaction();
 
         try {
-            // 1. Récupérer l'ID de l'activité et le nombre de places de la réservation
             $stmt = $this->conn->prepare("
                 SELECT r.places_count, res.type, res.related_id
                 FROM reservation r
@@ -155,14 +152,12 @@ private function getReservableId(string $type, int $relatedId): ?int {
 
             if (!$reservation) {
                 $this->conn->rollBack();
-                return false; // Réservation non trouvée
+                return false; 
             }
 
-            // 2. Supprimer la réservation
             $stmt = $this->conn->prepare("DELETE FROM reservation WHERE id_reservation = ?");
             $stmt->execute([$id]);
 
-            // 3. Incrémenter le nombre de places de l'activité
             $table = ($reservation['type'] === 'event') ? 'event' : 'workshop';
             $idColumn = ($reservation['type'] === 'event') ? 'id_event' : 'id_workshop';
 

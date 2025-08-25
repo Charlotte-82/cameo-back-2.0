@@ -26,7 +26,6 @@ class UserService {
 
     public function create(array $data): bool {
         try {
-            // Le mot de passe doit être haché AVANT l'insertion
             $hashedPassword = password_hash($data['password'], PASSWORD_DEFAULT);
 
             $stmt = $this->conn->prepare("INSERT INTO user (lastname, firstname, email, tel, newsletter, is_admin, id_cake, password) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
@@ -38,7 +37,7 @@ class UserService {
                 $data['newsletter'],
                 $data['is_admin'],
                 $data['id_cake'],
-                $hashedPassword // Utilisation du mot de passe haché
+                $hashedPassword 
             ]);
             return true;
         } catch (PDOException $e) {
