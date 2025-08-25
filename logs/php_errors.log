@@ -1,0 +1,3350 @@
+[06-Aug-2025 08:14:40 Europe/Berlin] PHP Warning:  Undefined variable $params in C:\xampp\htdocs\cameo-back\routes\workshopRoutes.php on line 23
+[06-Aug-2025 08:14:40 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: WorkshopController::handleRequest(): Argument #2 ($params) must be of type array, null given, called in C:\xampp\htdocs\cameo-back\routes\workshopRoutes.php on line 23 and defined in C:\xampp\htdocs\cameo-back\controllers\workshopController.php:11
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\workshopRoutes.php(23): WorkshopController->handleRequest('GET', NULL, Array)
+#1 C:\xampp\htdocs\cameo-back\index.php(49): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\workshopController.php on line 11
+[06-Aug-2025 08:23:59 Europe/Berlin] PHP Warning:  Undefined array key "id" in C:\xampp\htdocs\cameo-back\controllers\workshopController.php on line 37
+[06-Aug-2025 08:26:08 Europe/Berlin] PHP Warning:  Undefined array key "id" in C:\xampp\htdocs\cameo-back\controllers\workshopController.php on line 37
+[06-Aug-2025 08:26:46 Europe/Berlin] PHP Warning:  Undefined array key "id" in C:\xampp\htdocs\cameo-back\controllers\workshopController.php on line 37
+[06-Aug-2025 08:28:24 Europe/Berlin] Segments: Array
+(
+    [0] => workshops
+)
+
+[06-Aug-2025 08:28:24 Europe/Berlin] Params: Array
+(
+)
+
+[06-Aug-2025 08:28:26 Europe/Berlin] Segments: Array
+(
+    [0] => workshops
+    [1] => 9
+)
+
+[06-Aug-2025 08:28:26 Europe/Berlin] Params: Array
+(
+)
+
+[06-Aug-2025 08:28:26 Europe/Berlin] PHP Warning:  Undefined array key "id" in C:\xampp\htdocs\cameo-back\controllers\workshopController.php on line 37
+[06-Aug-2025 08:31:58 Europe/Berlin] Segments: Array
+(
+    [0] => workshops
+)
+
+[06-Aug-2025 08:31:58 Europe/Berlin] Params: Array
+(
+)
+
+[06-Aug-2025 08:32:00 Europe/Berlin] Segments: Array
+(
+    [0] => workshops
+    [1] => 9
+)
+
+[06-Aug-2025 08:32:00 Europe/Berlin] Params: Array
+(
+)
+
+[06-Aug-2025 08:53:22 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens in C:\xampp\htdocs\cameo-back\services\workshopService.php:29
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\workshopService.php(29): PDOStatement->execute(Array)
+#1 C:\xampp\htdocs\cameo-back\controllers\workshopController.php(28): WorkshopService->update(Object(Workshop))
+#2 C:\xampp\htdocs\cameo-back\routes\workshopRoutes.php(27): WorkshopController->handleRequest('PUT', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(49): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\workshopService.php on line 29
+[06-Aug-2025 08:59:13 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens in C:\xampp\htdocs\cameo-back\services\workshopService.php:29
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\workshopService.php(29): PDOStatement->execute(Array)
+#1 C:\xampp\htdocs\cameo-back\controllers\workshopController.php(28): WorkshopService->update(Object(Workshop))
+#2 C:\xampp\htdocs\cameo-back\routes\workshopRoutes.php(27): WorkshopController->handleRequest('PUT', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(49): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\workshopService.php on line 29
+[06-Aug-2025 09:09:40 Europe/Berlin] PHP Warning:  Undefined array key "title" in C:\xampp\htdocs\cameo-back\models\workshopModel.php on line 12
+[06-Aug-2025 09:09:40 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: Cannot assign null to property Workshop::$title of type string in C:\xampp\htdocs\cameo-back\models\workshopModel.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\controllers\workshopController.php(27): Workshop->__construct(Array)
+#1 C:\xampp\htdocs\cameo-back\routes\workshopRoutes.php(27): WorkshopController->handleRequest('PUT', Array, Array)
+#2 C:\xampp\htdocs\cameo-back\index.php(49): require_once('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown in C:\xampp\htdocs\cameo-back\models\workshopModel.php on line 12
+[06-Aug-2025 09:09:54 Europe/Berlin] PHP Warning:  Undefined array key "title" in C:\xampp\htdocs\cameo-back\models\workshopModel.php on line 12
+[06-Aug-2025 09:09:54 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: Cannot assign null to property Workshop::$title of type string in C:\xampp\htdocs\cameo-back\models\workshopModel.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\controllers\workshopController.php(27): Workshop->__construct(Array)
+#1 C:\xampp\htdocs\cameo-back\routes\workshopRoutes.php(27): WorkshopController->handleRequest('PUT', Array, Array)
+#2 C:\xampp\htdocs\cameo-back\index.php(49): require_once('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown in C:\xampp\htdocs\cameo-back\models\workshopModel.php on line 12
+[06-Aug-2025 09:10:03 Europe/Berlin] PHP Warning:  Undefined array key "title" in C:\xampp\htdocs\cameo-back\models\workshopModel.php on line 12
+[06-Aug-2025 09:10:03 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: Cannot assign null to property Workshop::$title of type string in C:\xampp\htdocs\cameo-back\models\workshopModel.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\controllers\workshopController.php(27): Workshop->__construct(Array)
+#1 C:\xampp\htdocs\cameo-back\routes\workshopRoutes.php(27): WorkshopController->handleRequest('PUT', Array, Array)
+#2 C:\xampp\htdocs\cameo-back\index.php(49): require_once('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown in C:\xampp\htdocs\cameo-back\models\workshopModel.php on line 12
+[06-Aug-2025 10:10:51 Europe/Berlin] PHP Warning:  Undefined array key "description" in C:\xampp\htdocs\cameo-back\models\eventModel.php on line 15
+[06-Aug-2025 10:10:51 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: Cannot assign null to property Event::$description of type string in C:\xampp\htdocs\cameo-back\models\eventModel.php:15
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\controllers\eventController.php(23): Event->__construct(Array)
+#1 C:\xampp\htdocs\cameo-back\routes\eventRoutes.php(52): EventController->handleRequest('POST', Array, Array)
+#2 C:\xampp\htdocs\cameo-back\index.php(52): require_once('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown in C:\xampp\htdocs\cameo-back\models\eventModel.php on line 15
+[06-Aug-2025 14:06:56 Europe/Berlin] PHP Warning:  Undefined array key "description" in C:\xampp\htdocs\cameo-back\models\eventModel.php on line 15
+[06-Aug-2025 14:06:56 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: Cannot assign null to property Event::$description of type string in C:\xampp\htdocs\cameo-back\models\eventModel.php:15
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\controllers\eventController.php(23): Event->__construct(Array)
+#1 C:\xampp\htdocs\cameo-back\routes\eventRoutes.php(52): EventController->handleRequest('POST', Array, Array)
+#2 C:\xampp\htdocs\cameo-back\index.php(52): require_once('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown in C:\xampp\htdocs\cameo-back\models\eventModel.php on line 15
+[06-Aug-2025 14:09:51 Europe/Berlin] PHP Warning:  Undefined array key "description" in C:\xampp\htdocs\cameo-back\models\eventModel.php on line 15
+[06-Aug-2025 14:09:51 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: Cannot assign null to property Event::$description of type string in C:\xampp\htdocs\cameo-back\models\eventModel.php:15
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\controllers\eventController.php(23): Event->__construct(Array)
+#1 C:\xampp\htdocs\cameo-back\routes\eventRoutes.php(52): EventController->handleRequest('POST', Array, Array)
+#2 C:\xampp\htdocs\cameo-back\index.php(52): require_once('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown in C:\xampp\htdocs\cameo-back\models\eventModel.php on line 15
+[06-Aug-2025 14:17:21 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE id_event = '2'' at line 1 in C:\xampp\htdocs\cameo-back\services\eventService.php:47
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\eventService.php(47): PDOStatement->execute(Array)
+#1 C:\xampp\htdocs\cameo-back\controllers\eventController.php(28): EventService->update(Object(Event))
+#2 C:\xampp\htdocs\cameo-back\routes\eventRoutes.php(52): EventController->handleRequest('PUT', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(52): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\eventService.php on line 47
+[06-Aug-2025 14:17:59 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE id_event = '2'' at line 1 in C:\xampp\htdocs\cameo-back\services\eventService.php:47
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\eventService.php(47): PDOStatement->execute(Array)
+#1 C:\xampp\htdocs\cameo-back\controllers\eventController.php(28): EventService->update(Object(Event))
+#2 C:\xampp\htdocs\cameo-back\routes\eventRoutes.php(52): EventController->handleRequest('PUT', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(52): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\eventService.php on line 47
+[06-Aug-2025 14:18:58 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE id_event = '0'' at line 1 in C:\xampp\htdocs\cameo-back\services\eventService.php:47
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\eventService.php(47): PDOStatement->execute(Array)
+#1 C:\xampp\htdocs\cameo-back\controllers\eventController.php(28): EventService->update(Object(Event))
+#2 C:\xampp\htdocs\cameo-back\routes\eventRoutes.php(52): EventController->handleRequest('PUT', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(52): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\eventService.php on line 47
+[06-Aug-2025 14:20:57 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE id_event = '2'' at line 1 in C:\xampp\htdocs\cameo-back\services\eventService.php:47
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\eventService.php(47): PDOStatement->execute(Array)
+#1 C:\xampp\htdocs\cameo-back\controllers\eventController.php(28): EventService->update(Object(Event))
+#2 C:\xampp\htdocs\cameo-back\routes\eventRoutes.php(52): EventController->handleRequest('PUT', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(52): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\eventService.php on line 47
+[06-Aug-2025 14:24:03 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE id_event = '2'' at line 1 in C:\xampp\htdocs\cameo-back\services\eventService.php:47
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\eventService.php(47): PDOStatement->execute(Array)
+#1 C:\xampp\htdocs\cameo-back\controllers\eventController.php(28): EventService->update(Object(Event))
+#2 C:\xampp\htdocs\cameo-back\routes\eventRoutes.php(52): EventController->handleRequest('PUT', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(52): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\eventService.php on line 47
+[06-Aug-2025 14:28:41 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE id_event = '2'' at line 1 in C:\xampp\htdocs\cameo-back\services\eventService.php:47
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\eventService.php(47): PDOStatement->execute(Array)
+#1 C:\xampp\htdocs\cameo-back\controllers\eventController.php(29): EventService->update(Object(Event))
+#2 C:\xampp\htdocs\cameo-back\routes\eventRoutes.php(52): EventController->handleRequest('PUT', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(52): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\eventService.php on line 47
+[06-Aug-2025 14:29:49 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE id_event = '2'' at line 1 in C:\xampp\htdocs\cameo-back\services\eventService.php:47
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\eventService.php(47): PDOStatement->execute(Array)
+#1 C:\xampp\htdocs\cameo-back\controllers\eventController.php(29): EventService->update(Object(Event))
+#2 C:\xampp\htdocs\cameo-back\routes\eventRoutes.php(52): EventController->handleRequest('PUT', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(52): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\eventService.php on line 47
+[06-Aug-2025 14:29:58 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE id_event = '2'' at line 1 in C:\xampp\htdocs\cameo-back\services\eventService.php:47
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\eventService.php(47): PDOStatement->execute(Array)
+#1 C:\xampp\htdocs\cameo-back\controllers\eventController.php(29): EventService->update(Object(Event))
+#2 C:\xampp\htdocs\cameo-back\routes\eventRoutes.php(52): EventController->handleRequest('PUT', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(52): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\eventService.php on line 47
+[08-Aug-2025 11:10:04 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[08-Aug-2025 11:10:04 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[08-Aug-2025 11:10:04 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[08-Aug-2025 11:10:04 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[08-Aug-2025 12:15:46 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[08-Aug-2025 12:15:46 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[08-Aug-2025 12:15:46 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[08-Aug-2025 12:15:46 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[08-Aug-2025 12:16:48 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[08-Aug-2025 12:16:48 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[08-Aug-2025 12:16:48 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[08-Aug-2025 12:16:48 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:40:17 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:40:17 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:40:17 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:40:17 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:41:38 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:41:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:42:31 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:42:31 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:42:31 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:42:31 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:43:19 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:43:19 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:43:58 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:43:58 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:44:23 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:44:23 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:45:04 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:45:04 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:47:09 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:47:09 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:47:20 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:47:20 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:47:32 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:47:32 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:51:28 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:51:28 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:51:43 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:51:43 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:52:08 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:52:08 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:53:04 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:53:04 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:58:25 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:58:25 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:59:41 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 08:59:41 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 09:03:26 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 09:03:26 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 09:12:24 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 09:12:24 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 09:13:07 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 09:13:07 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 09:13:08 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 09:13:08 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 09:13:17 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 09:13:17 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 17:31:55 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 17:31:55 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:22:33 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:22:33 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:27:34 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:27:34 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:42:30 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:42:30 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:44:16 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:44:16 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:44:16 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:44:16 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:45:01 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:45:01 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:45:01 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:45:01 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:46:47 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:46:47 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:46:47 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:46:47 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:46:55 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:46:55 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:46:55 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:46:55 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:54:12 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:54:12 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:54:12 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:54:12 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:54:30 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:54:30 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:54:30 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:54:30 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:54:34 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:54:34 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:54:34 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:54:34 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:55:18 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 21:55:18 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../services/HomepageHighlightService.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[09-Aug-2025 23:15:59 Europe/Berlin] highlightRoutes.php chargé
+[09-Aug-2025 23:16:03 Europe/Berlin] highlightRoutes.php chargé
+[09-Aug-2025 23:23:32 Europe/Berlin] PHP Warning:  Undefined variable $db in C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php on line 5
+[09-Aug-2025 23:23:32 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: HighlightService::__construct(): Argument #1 ($db) must be of type PDO, null given, called in C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php on line 5 and defined in C:\xampp\htdocs\cameo-back\services\HighlightService.php:5
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(5): HighlightService->__construct(NULL)
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\HighlightService.php on line 5
+[09-Aug-2025 23:23:41 Europe/Berlin] PHP Warning:  Undefined variable $db in C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php on line 5
+[09-Aug-2025 23:23:41 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: HighlightService::__construct(): Argument #1 ($db) must be of type PDO, null given, called in C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php on line 5 and defined in C:\xampp\htdocs\cameo-back\services\HighlightService.php:5
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(5): HighlightService->__construct(NULL)
+#1 C:\xampp\htdocs\cameo-back\index.php(67): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\HighlightService.php on line 5
+[10-Aug-2025 08:14:25 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:14:25 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:14:50 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:14:50 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:14:50 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:14:50 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:16:09 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:16:09 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:16:09 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:16:09 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:16:58 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:16:58 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:16:58 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:16:58 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:21:21 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:21:21 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:21:21 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:21:21 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:21:34 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:21:34 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:21:34 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:21:34 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:21:56 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:21:56 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:21:56 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:21:56 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:23:38 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:23:38 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:23:38 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:23:38 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:24:26 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:24:26 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:24:26 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:24:26 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:25:49 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:25:49 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:25:49 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:25:49 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:28:41 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:28:41 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:28:41 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:28:41 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:29:38 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:29:38 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:29:38 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:29:38 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:34:04 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:34:04 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:34:04 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:34:04 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:34:37 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:34:37 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:34:37 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:34:37 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:39:01 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:39:01 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:39:01 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:39:01 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:41:44 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:41:44 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 08:41:44 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 08:41:44 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 09:30:57 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 09:30:57 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 09:30:57 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 09:30:57 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 09:35:51 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 09:35:51 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 09:41:33 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 09:41:33 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 09:41:33 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 09:41:33 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 09:51:04 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 09:51:04 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 09:51:04 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 09:51:04 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 09:55:46 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 09:55:46 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 09:55:46 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 09:55:46 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 09:55:48 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 09:55:48 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 09:55:48 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 09:55:48 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 10:04:01 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 10:04:01 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 10:04:01 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 10:04:01 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 10:05:43 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 10:05:43 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 10:05:43 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 10:05:43 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 16:10:41 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 16:10:41 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 16:10:41 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 16:10:41 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 21:59:45 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 21:59:45 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[10-Aug-2025 21:59:45 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[10-Aug-2025 21:59:45 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 06:10:35 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 06:10:35 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 06:10:35 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 06:10:35 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 06:20:48 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 06:20:48 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 06:20:48 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 06:20:48 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 06:37:24 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 06:37:24 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 06:37:24 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 06:37:24 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 06:39:50 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 06:39:50 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 06:39:50 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 06:39:50 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 06:44:11 Europe/Berlin] PHP Fatal error:  Uncaught Error: Class "HighlightService" not found in C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php:7
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\index.php(67): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php on line 7
+[11-Aug-2025 06:44:30 Europe/Berlin] PHP Fatal error:  Uncaught Error: Class "HighlightService" not found in C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php:7
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\index.php(67): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php on line 7
+[11-Aug-2025 06:44:46 Europe/Berlin] PHP Fatal error:  Uncaught Error: Class "HighlightService" not found in C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php:7
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\index.php(67): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php on line 7
+[11-Aug-2025 06:44:46 Europe/Berlin] PHP Fatal error:  Uncaught Error: Class "HighlightService" not found in C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php:7
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\index.php(67): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php on line 7
+[11-Aug-2025 06:45:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Class "HighlightService" not found in C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php:7
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\index.php(67): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php on line 7
+[11-Aug-2025 06:45:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Class "HighlightService" not found in C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php:7
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\index.php(67): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php on line 7
+[11-Aug-2025 06:45:56 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 06:45:56 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 06:45:56 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 06:45:56 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 07:50:03 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 07:50:03 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 07:50:04 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 07:50:04 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 07:52:10 Europe/Berlin] Erreur updateFeaturedItem : relatedId invalide : 0
+[11-Aug-2025 07:52:12 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 07:52:12 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 07:54:03 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 07:54:03 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 07:54:07 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 07:54:07 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 07:54:14 Europe/Berlin] Erreur updateFeaturedItem : relatedId invalide : 0
+[11-Aug-2025 07:54:29 Europe/Berlin] Erreur updateFeaturedItem : relatedId invalide : 0
+[11-Aug-2025 08:05:28 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 08:05:28 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 08:05:33 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 08:05:33 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 08:09:18 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 08:09:18 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 08:15:16 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 08:15:16 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 08:15:32 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 08:15:32 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 08:15:48 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 08:15:48 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 08:17:02 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 08:17:02 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 08:19:08 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 08:19:08 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 08:22:58 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 08:22:58 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 08:23:01 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 08:23:01 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 08:26:20 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 08:26:20 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 15:37:51 Europe/Berlin] Events récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+        )
+
+)
+
+[11-Aug-2025 15:37:51 Europe/Berlin] Items récupérés : Array
+(
+    [0] => Array
+        (
+            [id_event] => 4
+            [title] => htzryhzy
+            [start_date] => 2025-08-16 14:38:00
+            [type] => event
+        )
+
+    [1] => Array
+        (
+            [id_workshop] => 17
+            [title] => atelier test
+            [date] => 2025-08-15 14:38:00
+            [type] => workshop
+        )
+
+)
+
+[11-Aug-2025 16:30:49 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\services/../models/Highlight.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\services\HighlightService.php on line 2
+[11-Aug-2025 16:30:49 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\services/../models/Highlight.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\services\HighlightService.php on line 2
+[11-Aug-2025 16:30:49 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\services/../models/Highlight.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\services\HighlightService.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\controllers\highlightController.php(2): require_once()
+#1 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(5): require_once('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\HighlightService.php on line 2
+[11-Aug-2025 16:30:49 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\services/../models/Highlight.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\services\HighlightService.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\upcomingRoutes.php(3): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(69): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\HighlightService.php on line 2
+[11-Aug-2025 16:38:39 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\controllers/../models/Highlight.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[11-Aug-2025 16:38:39 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\controllers/../models/Highlight.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\controllers\highlightController.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\highlightRoutes.php(5): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(66): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\highlightController.php on line 2
+[11-Aug-2025 16:38:39 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\cameo-back\services/../models/Highlight.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\cameo-back\services\HighlightService.php on line 2
+[11-Aug-2025 16:38:39 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\cameo-back\services/../models/Highlight.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\cameo-back\services\HighlightService.php:2
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\upcomingRoutes.php(3): require_once()
+#1 C:\xampp\htdocs\cameo-back\index.php(69): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\HighlightService.php on line 2
+[12-Aug-2025 14:10:34 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[3D000]: Invalid catalog name: 1046 No database selected in C:\xampp\htdocs\cameo-back\services\WpastryService.php:36
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\WpastryService.php(36): PDO->query('SELECT * FROM w...')
+#1 C:\xampp\htdocs\cameo-back\controllers\WpastryController.php(39): WpastryService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\wpastry.php(58): WpastryController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(61): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\WpastryService.php on line 36
+[12-Aug-2025 14:10:34 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[3D000]: Invalid catalog name: 1046 No database selected in C:\xampp\htdocs\cameo-back\services\WpastryService.php:36
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\WpastryService.php(36): PDO->query('SELECT * FROM w...')
+#1 C:\xampp\htdocs\cameo-back\controllers\WpastryController.php(39): WpastryService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\wpastry.php(58): WpastryController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(61): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\WpastryService.php on line 36
+[12-Aug-2025 14:11:12 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[3D000]: Invalid catalog name: 1046 No database selected in C:\xampp\htdocs\cameo-back\services\WpastryService.php:36
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\WpastryService.php(36): PDO->query('SELECT * FROM w...')
+#1 C:\xampp\htdocs\cameo-back\controllers\WpastryController.php(39): WpastryService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\wpastry.php(58): WpastryController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(61): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\WpastryService.php on line 36
+[12-Aug-2025 14:11:12 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[3D000]: Invalid catalog name: 1046 No database selected in C:\xampp\htdocs\cameo-back\services\WpastryService.php:36
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\WpastryService.php(36): PDO->query('SELECT * FROM w...')
+#1 C:\xampp\htdocs\cameo-back\controllers\WpastryController.php(39): WpastryService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\wpastry.php(58): WpastryController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(61): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\WpastryService.php on line 36
+[14-Aug-2025 09:56:40 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 12:20:56 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:37:19 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:38:22 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:38:28 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:39:09 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:42:45 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:43:15 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:43:28 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:43:58 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:44:00 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:44:07 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:44:21 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:45:29 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:45:35 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:46:36 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:46:43 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:47:09 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:47:19 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:48:42 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 13:49:26 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.users' doesn't exist in C:\xampp\htdocs\cameo-back\services\reservationService.php:12
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(12): PDO->query('SELECT \r\n      ...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 12
+[14-Aug-2025 23:48:03 Europe/Berlin] SQLSTATE[42S02]: Base table or view not found: 1146 Table 'cameo-db.events' doesn't exist
+[15-Aug-2025 08:28:22 Europe/Berlin] SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`cameo-db`.`reservation`, CONSTRAINT `reservation_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `user` (`id_user`))
+[15-Aug-2025 14:10:59 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'e.date' in 'field list' in C:\xampp\htdocs\cameo-back\services\reservationService.php:65
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(65): PDO->query('\r\n        SELEC...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 65
+[15-Aug-2025 14:11:14 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'e.date' in 'field list' in C:\xampp\htdocs\cameo-back\services\reservationService.php:65
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\reservationService.php(65): PDO->query('\r\n        SELEC...')
+#1 C:\xampp\htdocs\cameo-back\controllers\reservationController.php(19): ReservationService->getAll()
+#2 C:\xampp\htdocs\cameo-back\routes\reservationRoutes.php(12): ReservationController->handleRequest('GET', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(58): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\reservationService.php on line 65
+[16-Aug-2025 09:28:29 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: UserService::create(): Argument #1 ($data) must be of type array, User given, called in C:\xampp\htdocs\cameo-back\controllers\userController.php on line 24 and defined in C:\xampp\htdocs\cameo-back\services\userService.php:27
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\controllers\userController.php(24): UserService->create(Object(User))
+#1 C:\xampp\htdocs\cameo-back\routes\userRoutes.php(12): UserController->handleRequest('POST', Array, Array)
+#2 C:\xampp\htdocs\cameo-back\index.php(43): require_once('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\userService.php on line 27
+[16-Aug-2025 12:12:04 Europe/Berlin] Données reçues: {"user_id":3,"firstname":"r\u00e8-irir","lastname":"yiuri-\u00e8","activity_id":"event-4","places_count":1}
+[16-Aug-2025 12:27:40 Europe/Berlin] Données reçues: {"user_id":3,"firstname":"'zy((yyz","lastname":"zey","activity_id":"event-4","places_count":1}
+[16-Aug-2025 12:29:35 Europe/Berlin] Données reçues: {"user_id":3,"firstname":"a(y'zayhz'(","lastname":"eyzytz('y","activity_id":"event-4","places_count":1}
+[16-Aug-2025 12:31:23 Europe/Berlin] Données reçues: {"user_id":3,"firstname":"l_uiyk","lastname":"ujhgf","activity_id":"event-4","places_count":1}
+[16-Aug-2025 12:40:50 Europe/Berlin] Données reçues: {"user_id":3,"firstname":"'(y\u00e9y\"t","lastname":"fz'(ty'(","activity_id":"event-4","places_count":1}
+[16-Aug-2025 13:38:55 Europe/Berlin] Données reçues: {"user_id":"4","guest_firstname":null,"guest_lastname":null,"activity_id":"event-4","places_count":2}
+[16-Aug-2025 13:39:07 Europe/Berlin] Données reçues: {"user_id":3,"guest_firstname":"revtyer","guest_lastname":"yhvetr","activity_id":"event-4","places_count":1}
+[16-Aug-2025 13:45:46 Europe/Berlin] Données reçues: {"user_id":3,"guest_firstname":"machin","guest_lastname":"truc","activity_id":"event-4","places_count":1}
+[16-Aug-2025 13:56:29 Europe/Berlin] Données reçues: {"user_id":3,"guest_firstname":"machin","guest_lastname":"truc","activity_id":"event-4","places_count":1}
+[16-Aug-2025 13:59:51 Europe/Berlin] Données reçues: {"user_id":3,"guest_firstname":"jyuteduiyrt","guest_lastname":"iuytedui","activity_id":"event-4","places_count":1}
+[17-Aug-2025 17:10:21 Europe/Berlin] PHP Warning:  Undefined array key "id" in C:\xampp\htdocs\cameo-back\controllers\userController.php on line 36
+[17-Aug-2025 17:10:27 Europe/Berlin] PHP Warning:  Undefined array key "id" in C:\xampp\htdocs\cameo-back\controllers\userController.php on line 36
+[17-Aug-2025 17:26:47 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`cameo-db`.`reservation`, CONSTRAINT `reservation_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `user` (`id_user`)) in C:\xampp\htdocs\cameo-back\services\userService.php:86
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\userService.php(86): PDOStatement->execute(Array)
+#1 C:\xampp\htdocs\cameo-back\controllers\userController.php(36): UserService->delete(4)
+#2 C:\xampp\htdocs\cameo-back\routes\userRoutes.php(18): UserController->handleRequest('DELETE', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(43): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\userService.php on line 86
+[17-Aug-2025 17:34:17 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`cameo-db`.`reservation`, CONSTRAINT `reservation_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `user` (`id_user`)) in C:\xampp\htdocs\cameo-back\services\userService.php:86
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\userService.php(86): PDOStatement->execute(Array)
+#1 C:\xampp\htdocs\cameo-back\controllers\userController.php(36): UserService->delete(4)
+#2 C:\xampp\htdocs\cameo-back\routes\userRoutes.php(18): UserController->handleRequest('DELETE', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(43): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\userService.php on line 86
+[17-Aug-2025 23:00:59 Europe/Berlin] PHP Fatal error:  Uncaught Error: Class "AuthController" not found in C:\xampp\htdocs\cameo-back\routes\userRoutes.php:7
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\index.php(43): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\cameo-back\routes\userRoutes.php on line 7
+[17-Aug-2025 23:01:03 Europe/Berlin] PHP Fatal error:  Uncaught Error: Class "AuthController" not found in C:\xampp\htdocs\cameo-back\routes\userRoutes.php:7
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\index.php(43): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\cameo-back\routes\userRoutes.php on line 7
+[17-Aug-2025 23:17:34 Europe/Berlin] PHP Fatal error:  Uncaught Error: Class "AuthController" not found in C:\xampp\htdocs\cameo-back\routes\userRoutes.php:7
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\index.php(43): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\cameo-back\routes\userRoutes.php on line 7
+[17-Aug-2025 23:45:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Class "AuthController" not found in C:\xampp\htdocs\cameo-back\routes\userRoutes.php:7
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\index.php(43): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\cameo-back\routes\userRoutes.php on line 7
+[18-Aug-2025 08:54:22 Europe/Berlin] PHP Fatal error:  Uncaught Error: Class "AuthController" not found in C:\xampp\htdocs\cameo-back\routes\userRoutes.php:7
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\index.php(43): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\cameo-back\routes\userRoutes.php on line 7
+[18-Aug-2025 08:54:24 Europe/Berlin] PHP Fatal error:  Uncaught Error: Class "AuthController" not found in C:\xampp\htdocs\cameo-back\routes\userRoutes.php:7
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\index.php(43): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\cameo-back\routes\userRoutes.php on line 7
+[19-Aug-2025 09:08:00 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function getBody() on array in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php:15
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\ScheduleRoutes.php(14): AllScheduleController->getAllSchedule('GET', Array, Array)
+#1 C:\xampp\htdocs\cameo-back\index.php(78): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php on line 15
+[19-Aug-2025 09:08:14 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function getBody() on array in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php:15
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\ScheduleRoutes.php(14): AllScheduleController->getAllSchedule('GET', Array, Array)
+#1 C:\xampp\htdocs\cameo-back\index.php(78): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php on line 15
+[19-Aug-2025 09:13:21 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function getBody() on array in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php:15
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\ScheduleRoutes.php(14): AllScheduleController->getAllSchedule('GET', Array, Array)
+#1 C:\xampp\htdocs\cameo-back\index.php(78): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php on line 15
+[19-Aug-2025 09:13:53 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function getBody() on array in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php:15
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\ScheduleRoutes.php(14): AllScheduleController->getAllSchedule('GET', Array, Array)
+#1 C:\xampp\htdocs\cameo-back\index.php(78): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php on line 15
+[19-Aug-2025 09:40:00 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function getBody() on array in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php:15
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\ScheduleRoutes.php(14): AllScheduleController->getAllSchedule('GET', Array, Array)
+#1 C:\xampp\htdocs\cameo-back\index.php(78): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php on line 15
+[19-Aug-2025 09:40:02 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function getBody() on array in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php:15
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\ScheduleRoutes.php(14): AllScheduleController->getAllSchedule('GET', Array, Array)
+#1 C:\xampp\htdocs\cameo-back\index.php(78): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php on line 15
+[19-Aug-2025 09:40:54 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function getBody() on array in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php:15
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\ScheduleRoutes.php(14): AllScheduleController->getAllSchedule('GET', Array, Array)
+#1 C:\xampp\htdocs\cameo-back\index.php(78): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php on line 15
+[19-Aug-2025 09:41:17 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function getBody() on array in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php:15
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\ScheduleRoutes.php(14): AllScheduleController->getAllSchedule('GET', Array, Array)
+#1 C:\xampp\htdocs\cameo-back\index.php(78): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php on line 15
+[19-Aug-2025 09:45:15 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function getBody() on array in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php:15
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\routes\ScheduleRoutes.php(14): AllScheduleController->getAllSchedule('GET', Array, Array)
+#1 C:\xampp\htdocs\cameo-back\index.php(78): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\cameo-back\controllers\scheduleController.php on line 15
+[19-Aug-2025 14:10:48 Europe/Berlin] Données reçues: {"user_id":3,"guest_firstname":"regqergh","guest_lastname":"kzeygfu","activity_id":"workshop-24","places_count":2}
+[21-Aug-2025 14:48:57 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`cameo-db`.`reservation`, CONSTRAINT `reservation_ibfk_1` FOREIGN KEY (`reservable_id`) REFERENCES `reservable` (`id_reservable`)) in C:\xampp\htdocs\cameo-back\services\eventService.php:52
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\eventService.php(52): PDOStatement->execute(Array)
+#1 C:\xampp\htdocs\cameo-back\controllers\eventController.php(46): EventService->delete(4)
+#2 C:\xampp\htdocs\cameo-back\routes\eventRoutes.php(52): EventController->handleRequest('DELETE', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(54): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\eventService.php on line 52
+[21-Aug-2025 14:49:24 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`cameo-db`.`reservation`, CONSTRAINT `reservation_ibfk_1` FOREIGN KEY (`reservable_id`) REFERENCES `reservable` (`id_reservable`)) in C:\xampp\htdocs\cameo-back\services\eventService.php:52
+Stack trace:
+#0 C:\xampp\htdocs\cameo-back\services\eventService.php(52): PDOStatement->execute(Array)
+#1 C:\xampp\htdocs\cameo-back\controllers\eventController.php(46): EventService->delete(4)
+#2 C:\xampp\htdocs\cameo-back\routes\eventRoutes.php(52): EventController->handleRequest('DELETE', Array, Array)
+#3 C:\xampp\htdocs\cameo-back\index.php(54): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  thrown in C:\xampp\htdocs\cameo-back\services\eventService.php on line 52
+[21-Aug-2025 14:59:06 Europe/Berlin] Erreur de suppression transactionnelle : SQLSTATE[42S22]: Column not found: 1054 Unknown column 'id_event' in 'where clause'
+[21-Aug-2025 14:59:18 Europe/Berlin] Erreur de suppression transactionnelle : SQLSTATE[42S22]: Column not found: 1054 Unknown column 'id_event' in 'where clause'
+[22-Aug-2025 09:51:08 Europe/Berlin] Erreur de suppression transactionnelle : SQLSTATE[42S22]: Column not found: 1054 Unknown column 'id_event' in 'where clause'
+[22-Aug-2025 09:51:20 Europe/Berlin] Erreur de suppression transactionnelle : SQLSTATE[42S22]: Column not found: 1054 Unknown column 'id_event' in 'where clause'
+[22-Aug-2025 09:55:41 Europe/Berlin] Erreur de suppression transactionnelle : SQLSTATE[42S22]: Column not found: 1054 Unknown column 'id_event' in 'where clause'
+[22-Aug-2025 10:17:04 Europe/Berlin] Données reçues: {"user_id":1,"activity_id":"workshop-27","places_count":6}
+[22-Aug-2025 10:17:50 Europe/Berlin] Données reçues: {"user_id":1,"activity_id":"workshop-27","places_count":4}
+[22-Aug-2025 10:19:39 Europe/Berlin] Données reçues: {"user_id":1,"activity_id":"workshop-27","places_count":1}
+[22-Aug-2025 10:22:00 Europe/Berlin] Données reçues: {"user_id":1,"activity_id":"workshop-27","places_count":1}
+[22-Aug-2025 10:23:52 Europe/Berlin] Données reçues: {"user_id":1,"activity_id":"event-5","places_count":3}
+[22-Aug-2025 10:24:37 Europe/Berlin] Données reçues: {"user_id":1,"activity_id":"event-5","places_count":10}
+[22-Aug-2025 10:32:05 Europe/Berlin] Données reçues: {"user_id":1,"activity_id":"event-5","places_count":23}
+[22-Aug-2025 10:32:11 Europe/Berlin] Données reçues: {"user_id":1,"activity_id":"event-5","places_count":5}
+[22-Aug-2025 14:01:22 Europe/Berlin] Données reçues: {"user_id":1,"activity_id":"workshop-18","places_count":1}
+[24-Aug-2025 16:35:14 Europe/Berlin] Données reçues: {"user_id":1,"activity_id":"workshop-18","places_count":1}
+[24-Aug-2025 16:43:44 Europe/Berlin] Données reçues: {"user_id":1,"activity_id":"workshop-25","places_count":1}
+[24-Aug-2025 16:49:44 Europe/Berlin] Données reçues: {"user_id":1,"activity_id":"workshop-18","places_count":1}
+[24-Aug-2025 16:49:50 Europe/Berlin] Données reçues: {"user_id":1,"activity_id":"workshop-24","places_count":1}
