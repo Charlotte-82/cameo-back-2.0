@@ -20,7 +20,7 @@ class GlacesController {
                 }
                 break;
             case 'POST':
-                if (!empty($body['id_glaces'])) {
+                if (!empty($body['id_glace'])) {
                     $glaces = new Glaces($body);
                     echo json_encode($this->service->update($glaces));
                 } else {

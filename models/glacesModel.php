@@ -1,12 +1,12 @@
 <?php
 
 class Glaces {
-    public int $id_glaces;
+    public int $id_glace;
     public string $name;
     public float $price;
 
     public function __construct(array $data) {
-        $this->id_glaces = $data['id_glaces'] ?? 0;
+        $this->id_glace = $data['id_glace'] ?? 0;
 
         if (!isset($data['name'])) {
             throw new InvalidArgumentException("Le nom de la glace est requis.");

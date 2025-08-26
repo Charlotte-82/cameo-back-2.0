@@ -14,7 +14,7 @@ class GlacesService {
     }
 
     public function getById(int $id): ?array {
-        $stmt = $this->conn->prepare("SELECT * FROM glaces WHERE id_glaces = ?");
+        $stmt = $this->conn->prepare("SELECT * FROM glaces WHERE id_glace = ?");
         $stmt->execute([$id]);
         return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
     }
@@ -25,12 +25,12 @@ class GlacesService {
     }
 
     public function update(Glaces $glaces): bool {
-        $stmt = $this->conn->prepare("UPDATE glaces SET name = ?, price = ? WHERE id_glaces = ?");
-        return $stmt->execute([$glaces->name, $glaces->price, $glaces->id_glaces]);
+        $stmt = $this->conn->prepare("UPDATE glaces SET name = ?, price = ? WHERE id_glace = ?");
+        return $stmt->execute([$glaces->name, $glaces->price, $glaces->id_glace]);
     }
 
     public function delete(int $id): bool {
-        $stmt = $this->conn->prepare("DELETE FROM glaces WHERE id_glaces = ?");
+        $stmt = $this->conn->prepare("DELETE FROM glaces WHERE id_glace = ?");
         return $stmt->execute([$id]);
     }
 }

@@ -51,6 +51,7 @@ if (isset($segments[1]) && is_numeric($segments[1])) {
     $params['id'] = $segments[1];
 }
 
+$body = array_merge($body, $params);
 $controller->handleRequest($method, $params, $body);
 
 ?>
