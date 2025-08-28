@@ -1,5 +1,6 @@
 <?php
 
+require_once 'config.php';
 require 'vendor/autoload.php';
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
