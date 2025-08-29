@@ -1,11 +1,17 @@
 <?php
 require_once __DIR__ . '/../services/reservationService.php';
+require_once __DIR__ . '/../services/userService.php';
+require_once __DIR__ . '/../services/MailService.php';
 
 class ReservationController {
     private ReservationService $service;
+    private UserService $userService;
+    private MailService $mailService;
 
-    public function __construct(ReservationService $service) {
+    public function __construct(ReservationService $service, UserService $userService, MailService $mailService) {
         $this->service = $service;
+        $this->userService = $userService;
+        $this->mailService = $mailService;
     }
 
     public function handleRequest(string $method, array $params = [], array $body = []): void {
@@ -59,6 +65,21 @@ class ReservationController {
                 if ($this->service->createReservation($reservationData)) {
                     $response['success'] = true;
                     $response['message'] = "Réservation créée avec succès.";
+
+                    if ($userId !== 3) {
+                        $user = $this->userService->getById($userId);
+                        if ($user) {
+                            try {
+                                $subject = "Confirmation de votre réservation au Caméo !";
+                                $body_email = "Bonjour {$user['firstname']},<br><br>Votre réservation a été enregistrée avec succès !
+                                <br>Pour avoir accès à toutes les informations concernant vos réservations ou pour annuler, rendez-vous sur votre page de profil.";
+                                $this->mailService->sendEmail($user['email'], $subject, $body_email);
+                                } catch (Exception $e) {
+                                error_log("Échec de l'envoi de l'email de confirmation pour l'utilisateur: {$user['email']} - " . $e->getMessage());
+                                }
+                            }
+                        }
+
                 } else {
                     $response['error'] = "Impossible de créer la réservation. Places insuffisantes ou erreur interne.";
                 }
