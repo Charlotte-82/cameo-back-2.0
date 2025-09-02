@@ -1,10 +1,12 @@
 <?php
 require_once __DIR__ . '/../controllers/userController.php';
-require_once __DIR__ . '/../services/UserService.php';
+require_once __DIR__ . '/../services/userService.php';
 require_once __DIR__ . '/../config/database.php';
 
 $db = (new Database())->getConnection();
-$controller = new UserController(new UserService($db));
+$userService = new UserService($db);
+$mailService = new MailService();
+$controller = new UserController($userService, $mailService);
 
 $method = $_SERVER['REQUEST_METHOD'];
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);

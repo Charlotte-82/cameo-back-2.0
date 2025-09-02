@@ -1,5 +1,5 @@
 <?php
-require '../vendor/autoload.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
@@ -12,6 +12,7 @@ class MailService {
         try {
            
             $mail->isSMTP();
+            $mail->CharSet = 'UTF-8';
             $mail->Host = 'mail.lecameo17.fr'; 
             $mail->SMTPAuth = true;
             $mail->Username = 'no-reply@lecameo17.fr'; 
@@ -19,7 +20,7 @@ class MailService {
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
             $mail->Port = 465;
 
-            $mail->setFrom('no-reply@lecameo17.fr', 'Le Caméo'); 
+            $mail->setFrom('no-reply@lecameo17.fr', 'Le Caméo');
             $mail->addAddress($to); 
             
             $mail->isHTML(true); 

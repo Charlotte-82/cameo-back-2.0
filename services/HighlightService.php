@@ -85,13 +85,6 @@ class HighlightService {
     return $highlight;
 }
     
-    
-    // : ?array {
-    //     $stmt = $this->db->query("SELECT type, related_id, photo_filename FROM homepage_highlight LIMIT 1");
-    //     $result = $stmt->fetch(PDO::FETCH_ASSOC);
-    //     return $result ?: null;
-    // }
-
     public function updateFeaturedItem(string $type, int $relatedId, ?string $photoFilename): void {
         $stmt = $this->db->prepare("
             REPLACE INTO homepage_highlight (id, type, related_id, photo_filename) 

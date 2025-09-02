@@ -24,7 +24,9 @@ if (isset($path[0])) {
 
 $db = (new Database())->getConnection();
 $reservationService = new ReservationService($db);
-$controller = new ReservationController($reservationService);
+$userService = new UserService($db);
+$mailService = new Mailservice();
+$controller = new ReservationController($reservationService, $userService, $mailService);
 
 $controller->handleRequest($method, $params, $body);
 

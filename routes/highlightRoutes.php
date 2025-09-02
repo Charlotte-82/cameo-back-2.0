@@ -14,6 +14,7 @@ $uri = $_SERVER['REQUEST_URI'];
 
 $path = parse_url($uri, PHP_URL_PATH);
 
+// $route = str_replace('/api/highlight', '', $path);
 $route = str_replace('/cameo-back/highlight', '', $path);
 $route = trim($route, '/');
 

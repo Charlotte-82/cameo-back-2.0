@@ -1,2 +1,7 @@
 .env
 vendor/
+.env
+config-dev.php
+config.php
+.htaccess
+.htaccess copy

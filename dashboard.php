@@ -3,11 +3,12 @@ header("Content-Type: application/json");
 header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Headers: Content-Type, Authorization");
 
+require_once 'config-dev.php';
 require_once 'vendor/autoload.php';
 use \Firebase\JWT\JWT;
 use \Firebase\JWT\Key;
 
-$secret_key = "TA_CLE_SECRETE_TRES_FORTE_A_CHANGER";
+$secret_key = JWT_SECRET_KEY;
 
 $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
 

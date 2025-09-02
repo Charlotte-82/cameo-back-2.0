@@ -70,9 +70,50 @@ class ReservationController {
                         $user = $this->userService->getById($userId);
                         if ($user) {
                             try {
-                                $subject = "Confirmation de votre réservation au Caméo !";
-                                $body_email = "Bonjour {$user['firstname']},<br><br>Votre réservation a été enregistrée avec succès !
-                                <br>Pour avoir accès à toutes les informations concernant vos réservations ou pour annuler, rendez-vous sur votre page de profil.";
+                               $subject = "Confirmation de votre réservation au Caméo !";
+                               $logoUrl = "https://www.lecameo17.fr/uploads/icone_rouge.png";
+                               $logoUrl2 = "https://www.lecameo17.fr/uploads/logo_banner_rouge.png";
+
+                               $body_email = "
+                                <html>
+                                    <head>
+                                        <meta charset='UTF-8'>
+                                        <title>Confirmation de réservation</title>
+                                    </head>
+                                    <body style='background-color: #F5F5F5; padding: 20px;'>
+                                        <table width='100%' cellspacing='0' cellpadding='0' align='center'>
+                                            <tr>
+                                                <td align='center'>
+                                                    <table width='600' cellspacing='0' cellpadding='0' style='background-color: #ffdfb7; padding: 20px; font-family: Arial, sans-serif; color: #333; border: solid 2px #000000'>
+                                                        <tr>
+                                                            <td align='center'>
+                                                                <img src='{$logoUrl2}' alt='Logo du Caméo' style='width:150px; margin-bottom:20px;' />
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <p>Bonjour <b>{$user['firstname']}</b>,</p>
+                                                                <p>Votre réservation a été enregistrée avec succès ! 🎉</p>
+                                                                <p>Pour accéder à toutes les informations concernant vos réservations ou pour les annuler, rendez-vous sur votre page de profil :</p>
+                                                                <p><a href='https://www.lecameo17.fr/profile' style='color: #dd7300;'>Voir ma page de profil</a></p>
+                                                                <hr>
+                                                                <p style='font-size: 12px; color: #888;'>Le Caméo est ouvert du mercredi au samedi de 10h à 18h30 et le dimanche de 10h à 18h.</p>
+                                                                <p style='font-size: 12px; color: #888;'>Pour toutes questions, n'hésitez à contacter le café par mail: lecameo17@gmail.com ou par messagerie sur Instagram ou Facebook @lecameo.17.</p>
+                                                                <p style='font-size: 12px; color: #888;'>À très vite autour d'une tasse de thé 🫖 au Caméo ! 🍪🥧🍰</p>
+                                                            </td>
+                                                            <tr>
+                                                                <td align='center'>
+                                                                    <img src='{$logoUrl}' alt='Logo du Caméo' style='width:60px; margin-top:10px;' />
+                                                                </td>
+                                                            </tr>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </body>
+                                </html>
+";
                                 $this->mailService->sendEmail($user['email'], $subject, $body_email);
                                 } catch (Exception $e) {
                                 error_log("Échec de l'envoi de l'email de confirmation pour l'utilisateur: {$user['email']} - " . $e->getMessage());
@@ -93,14 +134,77 @@ class ReservationController {
            
 
     case 'DELETE':
-    // L'ID est maintenant dans $params, grâce au routeur
+
     if (!empty($params['id'])) {
         $id = (int) $params['id'];
+
+        // Récupérer la réservation avant suppression pour avoir l'user_id
+        $reservation = $this->service->getById($id);
+
         $success = $this->service->delete($id);
 
         if ($success) {
             http_response_code(200);
             echo json_encode(['message' => "Réservation {$id} supprimée avec succès."]);
+
+           if ($reservation && !empty($reservation['user_id']) && $reservation['user_id'] !== 3) {
+    $user = $this->userService->getById($reservation['user_id']);
+    if ($user) {
+        try {
+          
+            $createdAt = date('d/m/Y à H:i', strtotime($reservation['created_at']));
+                        $subject = "Votre réservation au Caméo a été annulée";
+                        $logoUrl = "https://www.lecameo17.fr/uploads/icone_rouge.png";
+                        $logoUrl2 = "https://www.lecameo17.fr/uploads/logo_banner_rouge.png";
+
+                        $body_email = "
+                        <html>
+                        <head>
+                            <meta charset='UTF-8'>
+                            <title>Annulation de réservation</title>
+                        </head>
+                        <body style='background-color: #F5F5F5; padding: 20px;'>
+                            <table width='100%' cellspacing='0' cellpadding='0' align='center'>
+                                <tr>
+                                    <td align='center'>
+                                        <table width='600' cellspacing='0' cellpadding='0' style='background-color: #ffdfb7; padding: 20px; font-family: Arial, sans-serif; color: #333; border: solid 2px #000000'>
+                                            <tr>
+                                                <td align='center'>
+                                                    <img src='{$logoUrl2}' alt='Logo du Caméo' style='width:150px; margin-bottom:20px;' />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                     <p>Bonjour <b>{$user['firstname']}</b>,</p>
+                                        <p>Votre réservation créée le <b>{$createdAt}</b> a été annulée avec succès.</p>
+                                        <p>Pour toute nouvelle réservation, rendez-vous sur votre page de profil :</p>
+                                        <p><a href='https://www.lecameo17.fr/profile' style='color: #dd7300;'>Voir ma page de profil</a></p>
+                                        <hr>
+                                        <p style='font-size: 12px; color: #888;'>Si vous n'êtes pas à l'origine de cette annulation, contactez le café par mail: lecameo17@gmail.com ou sur Instagram / Facebook @lecameo.17.</p>
+                                        <p style='font-size: 12px; color: #888;'>À très vite autour d'une tasse de thé 🫖 au Caméo ! 🍪🥧🍰</p>
+                                   </td>
+                                            </tr>
+                                            <tr>
+                                                <td align='center'>
+                                                    <img src='{$logoUrl}' alt='Logo du Caméo' style='width:60px; margin-top:10px;' />
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </body>
+                        </html>
+                        ";
+
+                        $this->mailService->sendEmail($user['email'], $subject, $body_email);
+
+                    } catch (Exception $e) {
+                        error_log("Échec de l'envoi de l'email d'annulation pour l'utilisateur: {$user['email']} - " . $e->getMessage());
+                    }
+                }
+            }
+
         } else {
             http_response_code(400);
             echo json_encode(['error' => "Impossible de supprimer la réservation {$id}."]);
@@ -110,6 +214,8 @@ class ReservationController {
         echo json_encode(['error' => 'ID manquant pour la suppression.']);
     }
     break;
+
+
 
             default:
                 http_response_code(405);

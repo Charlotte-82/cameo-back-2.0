@@ -1,12 +1,8 @@
 <?php
 
-require_once 'config.php';
-require 'vendor/autoload.php';
+require_once 'config-dev.php';
+require_once 'vendor/autoload.php';
 
-$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
-$dotenv->load();
-
-require_once __DIR__ . '/middlewares/cors.php';
 require_once __DIR__ . '/config/database.php';
 
 header('Content-Type: application/json'); 

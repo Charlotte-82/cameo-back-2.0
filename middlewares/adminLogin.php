@@ -1,14 +1,15 @@
 <?php
 
-header("Access-Control-Allow-Origin: http://localhost:5173");
-header("Access-Control-Allow-Methods: POST, GET, OPTIONS");
-header("Access-Control-Allow-Headers: Content-Type, Authorization");
-header("Access-Control-Allow-Credentials: true");
+Header("Access-Control-Allow-Origin: http://localhost:5173");
+Header("Access-Control-Allow-Credentials: true");
+Header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
+Header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With");
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
     exit();}
 
+require_once __DIR__ . '/../config-dev.php';
 require_once __DIR__ . '/../config/database.php';
 
 $db = new Database();
@@ -17,9 +18,9 @@ $pdo = $db->getConnection();
 use \Firebase\JWT\JWT;
 use \Firebase\JWT\Key;
 
-$secret_key = $_ENV['JWT_SECRET_KEY'];
-$issuer_claim = $_ENV['JWT_ISSUER'];
-$audience_claim = $_ENV['JWT_AUDIENCE'];
+$secret_key = JWT_SECRET_KEY;
+$issuer_claim = JWT_ISSUER;
+$audience_claim = JWT_AUDIENCE;
 
 $data = json_decode(file_get_contents("php://input"));
 
@@ -50,12 +51,11 @@ if (!$user['is_admin']) {
 }
 
 if ($user && password_verify($password, $user['password'])) {
-    // Mot de passe correct, génère le token
-    $issuer_claim = $_ENV['JWT_ISSUER']; // émetteur
-    $audience_claim = $_ENV['JWT_AUDIENCE']; // destinataire
-    $issuedat_claim = time(); // heure de création
-    $notbefore_claim = $issuedat_claim; // ne peut être utilisé avant maintenant
-    $expire_claim = $issuedat_claim + 7200; // 1 heure d'expiration
+    $issuer_claim = JWT_ISSUER;
+    $audience_claim = JWT_AUDIENCE; 
+    $issuedat_claim = time(); 
+    $notbefore_claim = $issuedat_claim; 
+    $expire_claim = $issuedat_claim + 7200; 
 
     $token = [
         "iss" => $issuer_claim,
@@ -76,7 +76,7 @@ if ($user && password_verify($password, $user['password'])) {
         "jwt" => $jwt
     ]);
 } else {
-    http_response_code(401); // Non autorisé
+    http_response_code(401);
     echo json_encode(["message" => "Identifiants invalides."]);
 }
 ?>
