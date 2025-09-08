@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/../vendor/autoload.php';
+// require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../config-dev.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
@@ -16,7 +18,7 @@ class MailService {
             $mail->Host = 'mail.lecameo17.fr'; 
             $mail->SMTPAuth = true;
             $mail->Username = 'no-reply@lecameo17.fr'; 
-            $mail->Password = 'mailingCame02025!'; 
+            $mail->Password = MAIL_MDP; 
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
             $mail->Port = 465;
 

@@ -33,7 +33,7 @@ if (!isset($data->lastname) || !isset($data->password)) {
 $lastname = $data->lastname;
 $password = $data->password;
 
-$stmt = $pdo->prepare("SELECT * FROM user WHERE lastname = :lastname");
+$stmt = $pdo->prepare("SELECT * FROM users WHERE lastname = :lastname");
 $stmt->bindParam(':lastname', $lastname);
 $stmt->execute();
 $user = $stmt->fetch(PDO::FETCH_ASSOC);

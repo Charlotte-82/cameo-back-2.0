@@ -43,6 +43,7 @@ elseif ($method === 'PUT' || $method === 'PATCH') {
 
 $uri = $_SERVER['REQUEST_URI'];
 $path = str_replace('/cameo-back', '', parse_url($uri, PHP_URL_PATH)); 
+// $path = str_replace('/api', '', parse_url($uri, PHP_URL_PATH)); 
 $segments = explode('/', trim($path, '/'));
 
 $params = [];
