@@ -5,10 +5,12 @@ require_once __DIR__ . '/../services/MailService.php';
 class UserController {
     private UserService $service;
     private MailService $mailService;
+private PDO $conn;
 
-    public function __construct(UserService $service, MailService $mailService) {
+    public function __construct(UserService $service, MailService $mailService, PDO $db) {
         $this->service = $service;
         $this->mailService = $mailService;
+        $this->conn = $db;
     }
 
     public function handleRequest(string $method, array $params = [], array $body = []): void {
@@ -17,13 +19,26 @@ class UserController {
         switch ($method) {
             case 'GET':
                 if (!empty($params['id'])) {
-                    $user = $this->service->getById((int)$params['id']);
-                    if ($user) {
-                        echo json_encode($user);
-                    } else {
-                        http_response_code(404);
-                        echo json_encode(['error' => 'Utilisateur non trouvé.']);
-                    }
+                   $user = $this->service->getById((int)$params['id']);
+if ($user) {
+    $user['cake_name'] = null; // valeur par défaut
+    if (!empty($user['cake_id']) && !empty($user['cake_type'])) {
+        if ($user['cake_type'] === 'full') {
+            $stmt = $this->conn->prepare("SELECT name FROM full_cakes WHERE id = ?");
+        } else {
+            $stmt = $this->conn->prepare("SELECT name FROM cake WHERE id_cake = ?");
+        }
+        $stmt->execute([$user['cake_id']]);
+        $cakeName = $stmt->fetchColumn();
+        if ($cakeName) {
+            $user['cake_name'] = $cakeName;
+        }
+    }
+    echo json_encode($user);
+} else {
+    http_response_code(404);
+    echo json_encode(['error' => 'Utilisateur non trouvé.']);
+}
                 } else {
                     echo json_encode($this->service->getAll());
                 }
@@ -102,23 +117,36 @@ class UserController {
     break;
 }
 
-            case 'PUT':
-                if (empty($params['id'])) {
-                    http_response_code(400);
-                    echo json_encode(['error' => 'ID manquant pour la mise à jour.']);
-                    break;
-                }
+           case 'PUT':
+    if (empty($params['id'])) {
+        http_response_code(400);
+        echo json_encode(['error' => 'ID manquant pour la mise à jour.']);
+        break;
+    }
 
-                $id = (int)$params['id'];
-                $result = $this->service->update($id, $body);
+    $id = (int)$params['id'];
+    $result = $this->service->update($id, $body);
 
-                if ($result) {
-                    echo json_encode($result);
-                } else {
-                    http_response_code(404); 
-                    echo json_encode(['error' => 'Échec de la mise à jour de l\'utilisateur ou utilisateur non trouvé.']);
-                }
-                break;
+    if ($result) {
+        if (!empty($result['cake_id']) && !empty($result['cake_type'])) {
+            if ($result['cake_type'] === 'full') {
+                $stmt = $this->conn->prepare("SELECT name FROM full_cakes WHERE id_cake = ?");
+            } else {
+                $stmt = $this->conn->prepare("SELECT name FROM cake WHERE id_cake = ?");
+            }
+            $stmt->execute([$result['cake_id']]);
+            $result['cake_name'] = $stmt->fetchColumn();
+        } else {
+            $result['cake_name'] = null;
+        }
+
+        echo json_encode($result);
+    } else {
+        http_response_code(404);
+        echo json_encode(['error' => 'Échec de la mise à jour de l\'utilisateur ou utilisateur non trouvé.']);
+    }
+    break;
+
 
             case 'DELETE':
                 if (empty($params['id'])) {

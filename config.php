@@ -12,3 +12,6 @@ define('DB_PASS', 'bdd_password2025!');
 
 // Headers CORS
 define('CORS_ORIGIN', 'https://lecameo17.fr');
+
+// PHPMailer
+define('MAIL_MDP', 'mailingCame02025!');

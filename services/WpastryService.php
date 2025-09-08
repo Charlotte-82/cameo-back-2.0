@@ -39,7 +39,7 @@ class WpastryService {
 
     public function getMostRecent() {
     $stmt = $this->db->query("SELECT * FROM wpastry ORDER BY created_at DESC LIMIT 1");
-    return $stmt->fetch(PDO::FETCH_ASSOC);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
 }

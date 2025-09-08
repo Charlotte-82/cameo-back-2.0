@@ -1,6 +1,17 @@
 <?php
 
 require_once 'config-dev.php';
+// require_once 'config.php';
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    header("Access-Control-Allow-Origin: " . CORS_ORIGIN);
+    header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
+    header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With");
+    http_response_code(200);
+    exit();
+}
+
+
 require_once 'vendor/autoload.php';
 
 require_once __DIR__ . '/config/database.php';
@@ -66,8 +77,14 @@ switch ($resource) {
     case 'auth':
         require_once __DIR__ . '/routes/authRoutes.php';
         break;
-    case 'schedule':
-        require_once __DIR__ . '/routes/ScheduleRoutes.php';
+    case 'collections':
+        require_once __DIR__ . '/routes/collectionRoutes.php';
+        break;
+    case 'thes':
+        require_once __DIR__ . '/routes/teaRoutes.php';
+        break;
+    case 'fullcakes':
+        require_once __DIR__ . '/routes/fullcakeRoutes.php';
         break;
 
 

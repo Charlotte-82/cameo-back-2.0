@@ -42,19 +42,22 @@ class AuthController {
         echo json_encode(['message' => 'Déconnexion réussie']);
     }
 
-     public function status(): void {
-        header('Content-Type: application/json');
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
-        
-        // C'est ici que tu ajoutes la logique de statut HTTP
-        if (!empty($_SESSION['user'])) {
-            http_response_code(200); // OK
-            echo json_encode(['loggedIn' => true, 'user' => $_SESSION['user']]);
-        } else {
-            http_response_code(401); // Unauthorized
-            echo json_encode(['loggedIn' => false]);
-        }
+    public function status(): void {
+    header('Content-Type: application/json');
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
     }
+    
+    if (!empty($_SESSION['user'])) {
+        $email = $_SESSION['user']['email'];
+        $user = $this->service->getByEmail($email);
+
+        http_response_code(200); 
+        echo json_encode(['loggedIn' => true, 'user' => $user]);
+    } else {
+        http_response_code(401); 
+        echo json_encode(['loggedIn' => false]);
+    }
+}
+
 }

@@ -6,7 +6,8 @@ class User {
     public string $email;
     public string $tel;
     public bool $newsletter;
-    public ?int $id_cake;
+    public ?int $cake_id;
+    public string $cake_type;
     public string $password;
     public bool $is_admin;
 
@@ -17,7 +18,8 @@ class User {
         $this->email = $data['email'];
         $this->tel = $data['tel'];
         $this->newsletter = (bool)($data['newsletter'] ?? false);
-        $this->id_cake = $data['id_cake'] ?? null;
+        $this->cake_id = $data['cake_id'] ?? null;
+        $this->cake_type = $data['cake_type'];
         $this->password = $data['password'];
         $this->is_admin = (bool)($data['is_admin'] ?? false);
     }
