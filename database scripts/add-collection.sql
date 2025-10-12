@@ -48,11 +48,9 @@ CREATE TABLE full_cakes (
     photo_filename VARCHAR (250)
 )
 
-ALTER TABLE user RENAME users;
+-- ALTER TABLE user RENAME users;
 
-CREATE TABLE users_backup AS SELECT * FROM users;
-
-
+-- CREATE TABLE users_backup AS SELECT * FROM users;
 
 ALTER TABLE users
   CHANGE COLUMN id_cake cake_id INT NULL;

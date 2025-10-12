@@ -29,7 +29,7 @@ class ReservationService {
         END AS user_lastname
     FROM reservation r
     JOIN reservable res ON r.reservable_id = res.id_reservable
-    LEFT JOIN user u ON r.user_id = u.id_user
+    LEFT JOIN users u ON r.user_id = u.id_user
     JOIN event e ON res.related_id = e.id_event
     WHERE res.type = 'event'
 
@@ -54,7 +54,7 @@ class ReservationService {
         END AS user_lastname
     FROM reservation r
     JOIN reservable res ON r.reservable_id = res.id_reservable
-    LEFT JOIN user u ON r.user_id = u.id_user
+    LEFT JOIN users u ON r.user_id = u.id_user
     JOIN workshop w ON res.related_id = w.id_workshop
     WHERE res.type = 'workshop'
     ORDER BY created_at DESC;
