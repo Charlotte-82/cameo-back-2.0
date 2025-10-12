@@ -5,3 +5,4 @@ config-dev.php
 config.php
 .htaccess
 .htaccess copy
+x prod config/

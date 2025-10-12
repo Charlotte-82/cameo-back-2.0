@@ -287,11 +287,11 @@ CREATE TABLE `reservation` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `user`
+-- Structure de la table `users`
 --
 
-DROP TABLE IF EXISTS `user`;
-CREATE TABLE `user` (
+DROP TABLE IF EXISTS `users`;
+CREATE TABLE `users` (
   `id_user` int(11) NOT NULL,
   `lastname` varchar(50) NOT NULL,
   `firstname` varchar(50) NOT NULL,
@@ -304,10 +304,10 @@ CREATE TABLE `user` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Déchargement des données de la table `user`
+-- Déchargement des données de la table `users`
 --
 
-INSERT INTO `user` (`id_user`, `lastname`, `firstname`, `email`, `tel`, `newsletter`, `id_cake`, `password`, `is_admin`) VALUES
+INSERT INTO `users` (`id_user`, `lastname`, `firstname`, `email`, `tel`, `newsletter`, `id_cake`, `password`, `is_admin`) VALUES
 (1, 'Régis', 'Charlotte', 'charlotteregis1@gmail.com', '0766261047', 1, 29, '$2y$10$UJ/DH.r6k94o2hPN340PBuFyTj8MLWqFw8Gt6QuyvnjijU8p8mSCC', 0),
 (2, 'Admin', 'Mathilde', 'lecameo17@gmail.com', '0674714073', 0, 21, '$2y$10$sUVftM2Egsz/gpeztCxZNeAlmTHMhF4phpCrdn1HIX465V2hKMbyC', 1),
 (3, 'Invité', 'Invité', 'guest@example.com', '0123456789', 0, 21, 'guest_password', 0);
@@ -446,9 +446,9 @@ ALTER TABLE `reservation`
   ADD KEY `reservation_ibfk_2` (`user_id`);
 
 --
--- Index pour la table `user`
+-- Index pour la table `users`
 --
-ALTER TABLE `user`
+ALTER TABLE `users`
   ADD PRIMARY KEY (`id_user`),
   ADD UNIQUE KEY `email` (`email`),
   ADD KEY `favorite_cake_id` (`id_cake`);
@@ -530,9 +530,9 @@ ALTER TABLE `reservation`
   MODIFY `id_reservation` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
 
 --
--- AUTO_INCREMENT pour la table `user`
+-- AUTO_INCREMENT pour la table `users`
 --
-ALTER TABLE `user`
+ALTER TABLE `users`
   MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
@@ -556,20 +556,20 @@ ALTER TABLE `wpastry`
 --
 ALTER TABLE `comment`
   ADD CONSTRAINT `comment_ibfk_1` FOREIGN KEY (`article_id`) REFERENCES `article` (`id_article`),
-  ADD CONSTRAINT `comment_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `user` (`id_user`);
+  ADD CONSTRAINT `comment_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`id_user`);
 
 --
 -- Contraintes pour la table `reservation`
 --
 ALTER TABLE `reservation`
   ADD CONSTRAINT `reservation_ibfk_1` FOREIGN KEY (`reservable_id`) REFERENCES `reservable` (`id_reservable`),
-  ADD CONSTRAINT `reservation_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `user` (`id_user`) ON DELETE CASCADE;
+  ADD CONSTRAINT `reservation_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`id_user`) ON DELETE CASCADE;
 
 --
--- Contraintes pour la table `user`
+-- Contraintes pour la table `users`
 --
-ALTER TABLE `user`
-  ADD CONSTRAINT `user_ibfk_1` FOREIGN KEY (`id_cake`) REFERENCES `cake` (`id_cake`);
+ALTER TABLE `users`
+  ADD CONSTRAINT `users_ibfk_1` FOREIGN KEY (`id_cake`) REFERENCES `cake` (`id_cake`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

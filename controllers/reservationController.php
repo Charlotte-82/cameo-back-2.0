@@ -118,6 +118,55 @@ class ReservationController {
                                 } catch (Exception $e) {
                                 error_log("Échec de l'envoi de l'email de confirmation pour l'utilisateur: {$user['email']} - " . $e->getMessage());
                                 }
+                                try {
+    
+                                    $adminEmail = "lecameo17@gmail.com";
+                                    $subjectAdmin = "Nouvelle réservation sur le site Le Caméo";
+
+                                    $body_admin = "
+                                        <html>
+                                            <head>
+                                                <meta charset='UTF-8'>
+                                                <title>Nouvelle réservation</title>
+                                            </head>
+                                            <body style='background-color: #F5F5F5; padding: 20px; font-family: Arial, sans-serif;'>
+                                                <table width='100%' cellspacing='0' cellpadding='0' align='center'>
+                                                    <tr>
+                                                        <td align='center'>
+                                                            <table width='600' cellspacing='0' cellpadding='0' style='background-color: #ffffff; padding: 20px; border: solid 2px #000000;'>
+                                                                <tr>
+                                                                    <td align='center'>
+                                                                        <img src='https://www.lecameo17.fr/uploads/logo_banner_rouge.png' alt='Logo du Caméo' style='width:150px; margin-bottom:20px;' />
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>
+                                                                        <h3 style='color:#dd7300;'>Nouvelle réservation en ligne 📩</h3>
+                                                                        <p>Une nouvelle réservation vient d’être enregistrée sur le site.</p>
+                                                                        <p><b>Nom :</b> " . 
+                                                                        (!empty($user['firstname']) ? "{$user['firstname']} {$user['lastname']}" : 
+                                                                        ($reservationData['guest_firstname'] ?? 'Invité') . " " . ($reservationData['guest_lastname'] ?? '')) . "</p>
+                                                                        <p><b>Type d’activité :</b> {$reservationData['type']}</p>
+                                                                        <p><b>ID lié :</b> {$reservationData['related_id']}</p>
+                                                                        <p><b>Nombre de places :</b> {$reservationData['places_count']}</p>
+                                                                        <hr>
+                                                                        <p style='font-size: 12px; color: #888;'>Ce message est généré automatiquement par le site www.lecameo17.fr</p>
+                                                                    </td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </body>
+                                        </html>
+                                    ";
+
+                                    $this->mailService->sendEmail($adminEmail, $subjectAdmin, $body_admin);
+
+                                } catch (Exception $e) {
+                                    error_log("Échec de l'envoi du mail d'information au gestionnaire: " . $e->getMessage());
+                                }
+
                             }
                         }
 
