@@ -1,0 +1,67 @@
+<?php
+
+/**
+ * Classe Article.
+ * Représente les articles écrits dans le blog du site.
+ * Gère les données liées à ces artciles.
+ * Manipule les données provenant de la table ARTICLE de la base de données.
+ */
+
+class Article {
+    private int $id;
+    private string $title;
+    private string $content;
+    private string $author;
+    private DateTime $date;
+
+/**
+ * Constructeur du modèle Article.
+ */
+
+    public function __construct(array $data) {
+        $this->id = $data['id_article'] ?? 0;
+        $this->setTitle($data['article_title'] ?? null);
+        $this->setContent($data['article_content'] ?? null);
+        $this->setAuthor($data['article_author'] ?? null);
+        $this->setDate($data['article_date'] ?? null);
+    }
+
+/**
+ * Setters pour les arguments 'non null'.
+ * @throws InvalidArgumentException si vide ou invalide.
+ */
+    public function setTitle(?string $title): void {
+        if (!$title) throw new InvalidArgumentException("Le titre de l'article est requis.");
+        $this->title = $title;
+    }
+
+    public function setContent(?string $content): void {
+        if (!$content) throw new InvalidArgumentException("Le contenu de l'article ne peut pas être vide.");
+        $this->content = $content;
+    }
+
+    public function setAuthor(?string $author): void {
+        if (!$author) throw new InvalidArgumentException("L'auteur de l'article est requis.");
+        $this->author = $author;
+    }
+
+    public function setDate(?string $date): void {
+        if ($date === null) {
+            throw new InvalidArgumentException("La date d'écriture est requise.");
+        }
+
+        try {
+            $this->date = new DateTime($date);
+        } catch (Exception $e) {
+            throw new InvalidArgumentException("Format DATETIME invalide : " . $date);
+        }
+    }
+
+/**
+ * Getters que le service puisse faire des comparaisons.
+ */
+    
+
+}
+
+?>
