@@ -60,8 +60,26 @@ class Article {
 /**
  * Getters que le service puisse faire des comparaisons.
  */
-    
 
+    public function getArticleId(): int {
+        return $this->id;
+    }
+
+    public function getArticleTitle(): string {
+         return $this->title;
+    }
+
+    public function getArticleContent(): string {
+         return $this->content;
+    }
+
+    public function getArticleAuthor(): string {
+         return $this->author;
+    }
+
+    public function getArticleDate(): DateTime {
+        return $this->date;
+    }
 }
 
 ?>
