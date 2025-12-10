@@ -87,7 +87,6 @@ switch ($resource) {
         require_once __DIR__ . '/routes/fullcakeRoutes.php';
         break;
 
-
     default:
         http_response_code(404);
         echo json_encode(['error' => 'Route not found']);

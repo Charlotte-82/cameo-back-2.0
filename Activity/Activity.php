@@ -79,8 +79,15 @@ class Activity {
     }
 
     public function setPrice(?string $price): void {
-        if (!$price) throw new InvalidArgumentException("Le prix de l'activité est requis.");
-        $this->price = $price;
+        if ($price === null || $price === '') {
+            throw new InvalidArgumentException("Le prix est requis.");
+        }
+
+        if (!is_numeric($price)) {
+            throw new InvalidArgumentException("Le prix doit être un nombre.");
+        }
+
+        $this->price = (float)$price;
     }
 
     public function setDescription(?string $description): void {
@@ -91,8 +98,38 @@ class Activity {
 /**
  * Getters que le service puisse faire des comparaisons.
  */
-    
 
+    public function getActivityId(): int {
+      return $this->id;
+    }
+
+    public function getActivityTitle(): string {
+      return $this->title;
+    }
+
+    public function getActivityType(): string {
+      return $this->type;
+    }
+
+    public function getActivityStart(): DateTime {
+      return $this->start;
+    }
+
+    public function getActivityEnd(): DateTime {
+      return $this->end;
+    }
+
+    public function getActivityPlaces(): ?int {
+      return $this->places;
+    }
+
+    public function getActivityPrice(): float {
+      return $this->price;
+    }
+
+    public function getActivityDescription(): string {
+      return $this->description;
+    }
 
 }
 

@@ -1,0 +1,143 @@
+<?php
+/**
+ * ActivityService
+ *
+ * Gère toutes les opérations liées aux activités organisées par le salon de thé.
+ * Fournit des méthodes CRUD et utilise des transactions pour la création et la mise à jour.
+ */
+class ActivityService {
+
+    private PDO $db;
+
+    public function __construct(PDO $db) {
+        $this->db = $db;
+    }
+
+    /**
+     * Crée une activité en base avec transaction.
+     * @param Activity $activity
+     * @return int ID de l'activité créée
+     * @throws Exception si une erreur survient
+     */
+    public function create(Activity $activity): int {
+        try {
+            $this->db->beginTransaction();
+
+            $stmt = $this->db->prepare("
+                INSERT INTO ACTIVITY
+                (activity_title, activity_type, activity_start, activity_end, activity_places, activity_price, activity_description)
+                VALUES (:title, :type, :start, :end, :places, :price, :description)
+            ");
+
+            $stmt->execute([
+                ':title'  => $activity->getActivityTitle(),
+                ':type'   => $activity->getActivityType(),
+                ':start'       => $activity->getActivityStart(),
+                ':end'        => $activity->getActivityEnd(),
+                ':places' => $activity->getActivityPlaces(),
+                ':price'  => $activity->getActivityPrice(),
+                ':description' => $activity->getActivityDescription()
+            ]);
+
+            $activityId = (int)$this->db->lastInsertId();
+            $this->db->commit();
+
+            return $activityId;
+        } catch (Exception $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
+    }
+
+    /**
+     * Met à jour une activité avec transaction.
+     * @param Activity $activity
+     * @return bool succès
+     * @throws Exception
+     */
+    public function update(Activity $activity): bool {
+        if ($activity->getActivityId() === 0) {
+            throw new InvalidArgumentException("Impossible de mettre à jour une activité sans ID.");
+        }
+
+        try {
+            $this->db->beginTransaction();
+
+            $stmt = $this->db->prepare("
+                UPDATE ACTIVITY SET
+                    activity_title = :title,
+                    activity_type  = :type,
+                    activity_start = :start,
+                    activity_end = :end,
+                    activity_places = :places,
+                    activity_price = :price,
+                    activity_description = :description
+                WHERE id_activity = :id
+            ");
+
+            $success = $stmt->execute([
+                ':title' => $activity->getActivityTitle(),
+                ':type'  => $activity->getActivityType(),
+                ':start'      => $activity->getActivityStart(),
+                ':end'       => $activity->getActivityEnd(),
+                ':places'=> $activity->getActivityPlaces(),
+                ':price' => $activity->getActivityPrice(),
+                ':description' => $activity->getActivityDescription(),
+                ':id'        => $activity->getActivityId(),
+            ]);
+
+            $this->db->commit();
+            return $success;
+
+        } catch (Exception $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
+    }
+
+    /**
+     * Supprime une activité
+     */
+    public function delete(int $id): bool {
+        $stmt = $this->db->prepare("DELETE FROM ACTIVITY WHERE id_activity = :id");
+        return $stmt->execute([':id' => $id]);
+    }
+
+    /**
+     * Récupère une activity par ID
+     */
+    public function getActivityById(int $id): ?Activity {
+        $stmt = $this->db->prepare("SELECT * FROM ACTIVITY WHERE id_activity = :id");
+        $stmt->execute([':id' => $id]);
+        $data = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $data ? new Activity($data) : null;
+    }
+
+    /**
+     * Récupère une ou plusieurs activités par type
+     * @return Activities[]|array
+     */
+    public function getActivitiesByType(string $type): array { 
+        $stmt = $this->db->prepare("SELECT * FROM ACTIVITY WHERE activity_type = :type");
+        $stmt->execute([':type' => $type]);
+
+        $activities = [];
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) { 
+            $activities[] = new Activity($row);
+        }
+        return $activities; 
+    }
+
+    /**
+     * Récupère toutes les activités
+     */
+    public function getAllActivities(): array {
+        $stmt = $this->db->query("SELECT * FROM ACTIVITY ORDER BY activity_type ASC");
+        $activities = [];
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $activities[] = new Activity($row);
+        }
+        return $activities;
+    }
+}
+?>
