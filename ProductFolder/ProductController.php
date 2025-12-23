@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/Product.php';
 require_once __DIR__ . '/ProductService.php';
-require_once __DIR__ . '/../ParentFiles/ParentController.php';
+require_once __DIR__ . '/../ParentFiles/ControllerParent.php';
 
 class ProductController extends ParentController {
 
@@ -51,10 +51,19 @@ class ProductController extends ParentController {
      * POST /product
      * Création d’un produit
      */
-    public function create(): void {
+    public function create(?array $data): void {
 
-        $data = $this->getJsonBody();
+        // $data = $this->getJsonBody();
+        // if (!$data) {
+        //     return;
+        // }
+
         if (!$data) {
+            $data = $_POST;
+        }
+
+        if (!$data) {
+            $this->error("Requête vide.", 400);
             return;
         }
 
@@ -65,7 +74,7 @@ class ProductController extends ParentController {
                 'id_product'             => 0,
                 'product_name'           => $data['name'] ?? null,
                 'product_price'          => $data['price'] ?? null,
-                'product_photo_filename' => $photoName,
+                'product_photo_filename' => $photoName ?? ($data['photo'] ?? null),
                 'product_ingredients'    => $data['ingredients'] ?? null,
                 'product_type'           => $data['type'] ?? null,
             ]);
@@ -85,11 +94,11 @@ class ProductController extends ParentController {
     /**
      * PUT /product/{id}
      */
-    public function update(int $id): void {
-        $data = $this->getJsonBody();
-        if (!$data) {
-            return;
-        }
+    public function update(int $id, array $data): void {
+        // $data = $this->getJsonBody();
+        // if (!$data) {
+        //     return;
+        // }
 
         $existing = $this->service->getProductById($id);
         if (!$existing) {
@@ -104,7 +113,7 @@ class ProductController extends ParentController {
                 'id_product'             => $id,
                 'product_name'           => $data['name'] ?? $existing->getProductName(),
                 'product_price'          => $data['price'] ?? $existing->getProductPrice(),
-                'product_photo_filename' => $photoName,
+                'product_photo_filename' => $photoName ?? ($data['photo'] ?? null),
                 'product_ingredients'    => $data['ingredients'] ?? $existing->getProductIngredients(),
                 'product_type'           => $data['type'] ?? $existing->getProductType(),
             ]);

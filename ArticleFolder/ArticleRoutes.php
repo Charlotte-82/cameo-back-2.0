@@ -1,7 +1,16 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/ActivityController.php';
+/**
+ * Routeur spécifique pour les articles.
+ * Ce fichier analyse la requête HTTP, extrait les paramètres et appelle les méthodes du contrôleur.
+ */
+
+require_once __DIR__ . '/ArticleController.php';
+
+/**
+ * Vérification de la connexion à la base de données.
+ */
 
 if (!isset($db) && isset($conn)) {
     $db = $conn;
@@ -12,18 +21,31 @@ if (!isset($db) || !$db instanceof PDO) {
     exit;
 }
 
-$controller = new ActivityController($db);
+/**
+ * Initialisation du contrôleur.
+ */
+
+$controller = new ArticleController($db);
+
+/**
+ * Analyse de l'URL et extraction de l'identifiant (ID).
+ * L'URL est découpée en segments. 
+ */
 
 $method = $_SERVER['REQUEST_METHOD'];
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $segments = array_values(array_filter(explode('/', $uri)));
 
 $id = null;
-if (isset($segments[1]) && is_numeric($segments[1])) {
-    $id = (int)$segments[1];
+if (isset($segments[2]) && is_numeric($segments[2])) {
+    $id = (int)$segments[2];
 } elseif (isset($_GET['id'])) {
     $id = (int)$_GET['id'];
 }
+
+/**
+ * Récupération et décodage du corps de la requête (JSON).
+ */
 
 $input = null;
 $raw = file_get_contents('php://input');
@@ -36,25 +58,43 @@ if ($raw !== false && strlen($raw) > 0) {
     }
 }
 
+/**
+ * Redirection selon la méthode HTTP utilisée.
+ */
+
 try {
     switch ($method) {
+
+        /**
+         * GET : Lecture des données.
+         * - Si un ID est présent : affiche un article spécifique.
+         * - Si un paramètre 'type' est présent : filtre par catégorie.
+         * - Sinon : affiche la liste complète.
+         */
         case 'GET':
             if ($id !== null) {
                 $controller->show((int)$id);
             } else {
-                $type = $_GET['type'] ?? null;
-                if ($type !== null) {
-                    $controller->listByType((string)$type);
+                $author = $_GET['author'] ?? null;
+                if ($author !== null) {
+                    $controller->listByAuthor((string)$author);
                 } else {
                     $controller->list();
                 }
             }
             break;
 
+        /**
+         * POST : Création d'un nouvel article.
+         */
         case 'POST':
             $controller->create($input);
             break;
 
+        /**
+         * PUT / PATCH : Mise à jour d'un article existant.
+         * Nécessite obligatoirement un ID dans l'URL.
+         */
         case 'PUT':
         case 'PATCH':
             if ($id === null) {
@@ -65,6 +105,10 @@ try {
             $controller->update((int)$id, $input);
             break;
 
+        /**
+         * DELETE : Suppression d'un article.
+         * Nécessite obligatoirement un ID dans l'URL.
+         */
         case 'DELETE':
             if ($id === null) {
                 http_response_code(400);

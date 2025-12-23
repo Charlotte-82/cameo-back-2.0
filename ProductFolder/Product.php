@@ -60,7 +60,8 @@ class Product {
             'thes-noirs',
             'infusions',
             'rooibos',
-            'goodies'
+            'goodies',
+            'glaces'
         ];
         if (!in_array($type, $allowedTypes, true)) {
             throw new InvalidArgumentException("Type de produit invalide : '$type'.");

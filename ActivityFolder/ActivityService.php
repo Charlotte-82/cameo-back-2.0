@@ -25,8 +25,8 @@ class ActivityService {
 
             $stmt = $this->db->prepare("
                 INSERT INTO ACTIVITY
-                (activity_title, activity_type, activity_start, activity_end, activity_places, activity_price, activity_description)
-                VALUES (:title, :type, :start, :end, :places, :price, :description)
+                (activity_title, activity_type, activity_start, activity_end, activity_places, activity_price, activity_description, activity_contributor, activity_featured)
+                VALUES (:title, :type, :start, :end, :places, :price, :description, :contributor, :featured)
             ");
 
             $stmt->execute([
@@ -36,7 +36,9 @@ class ActivityService {
                 ':end'        => $activity->getActivityEnd(),
                 ':places' => $activity->getActivityPlaces(),
                 ':price'  => $activity->getActivityPrice(),
-                ':description' => $activity->getActivityDescription()
+                ':description' => $activity->getActivityDescription(),
+                ':contributor' => $activity->getActivityContributor(),
+                ':featured' => $activity->getActivityFeatured()
             ]);
 
             $activityId = (int)$this->db->lastInsertId();
@@ -71,18 +73,26 @@ class ActivityService {
                     activity_end = :end,
                     activity_places = :places,
                     activity_price = :price,
-                    activity_description = :description
+                    activity_description = :description,
+                    activity_contributor = :contributor,
+                    activity_featured = :featured
                 WHERE id_activity = :id
             ");
 
             $success = $stmt->execute([
                 ':title' => $activity->getActivityTitle(),
                 ':type'  => $activity->getActivityType(),
-                ':start'      => $activity->getActivityStart(),
-                ':end'       => $activity->getActivityEnd(),
+                ':start'      => $activity->getActivityStart() instanceof DateTime 
+                          ? $activity->getActivityStart()->format('Y-m-d H:i:s') 
+                          : $activity->getActivityStart(),
+                ':end'       => $activity->getActivityEnd() instanceof DateTime 
+                          ? $activity->getActivityEnd()->format('Y-m-d H:i:s') 
+                          : $activity->getActivityEnd(),
                 ':places'=> $activity->getActivityPlaces(),
                 ':price' => $activity->getActivityPrice(),
                 ':description' => $activity->getActivityDescription(),
+                ':contributor' => $activity->getActivityContributor(),
+                ':featured' => $activity->getActivityFeatured(),
                 ':id'        => $activity->getActivityId(),
             ]);
 
@@ -104,7 +114,7 @@ class ActivityService {
     }
 
     /**
-     * Récupère une activity par ID
+     * Récupère une activité par ID
      */
     public function getActivityById(int $id): ?Activity {
         $stmt = $this->db->prepare("SELECT * FROM ACTIVITY WHERE id_activity = :id");
@@ -138,6 +148,26 @@ class ActivityService {
             $activities[] = new Activity($row);
         }
         return $activities;
+    }
+
+    /**
+     * Désigne l'activité affichée en page d'accueil
+     */
+    public function setFeatured(int $id): bool {
+    try {
+        $this->db->beginTransaction();
+
+        $this->db->exec("UPDATE ACTIVITY SET is_featured = 0");
+
+        $stmt = $this->db->prepare("UPDATE ACTIVITY SET is_featured = 1 WHERE id_activity = :id");
+        $stmt->execute([':id' => $id]);
+
+        $this->db->commit();
+        return true;
+        } catch (Exception $e) {
+            $this->db->rollBack();
+            return false;
+        }
     }
 }
 ?>

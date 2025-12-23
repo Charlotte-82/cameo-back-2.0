@@ -15,6 +15,8 @@ class Activity {
     private ?int $places;
     private float $price;
     private string $description;
+    private string $contributor;
+    private bool $featured;
 
 /**
  * Constructeur du modèle Activity.
@@ -29,6 +31,8 @@ class Activity {
         $this->places = $data['activity_places'] ?? null;
         $this->setPrice($data['activity_price'] ?? null);
         $this->setDescription($data['activity_description']) ?? null;
+        $this->contributor = $data['activity_contributor'] ?? null;
+        $this->featured = isset($data['is_featured']) ? (bool)$data['is_featured'] : false;
     }
 
 /**
@@ -129,6 +133,14 @@ class Activity {
 
     public function getActivityDescription(): string {
       return $this->description;
+    }
+
+    public function getActivityContributor(): string {
+        return $this->contributor;
+    }
+
+    public function getActivityFeatured() : bool {
+        return $this->featured;
     }
 
 }

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/Comment.php';
 require_once __DIR__ . '/CommentService.php';
-require_once __DIR__ . '/../ParentFiles/ParentController.php';
+require_once __DIR__ . '/../ParentFiles/ControllerParent.php';
 
 class CommentController extends ParentController {
 

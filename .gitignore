@@ -2,7 +2,10 @@
 vendor/
 .env
 config-dev.php
+config-dev2.php
 config.php
 .htaccess
 .htaccess copy
 x prod config/
+test.php
+mdp.php
