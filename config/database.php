@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../config-dev.php';
+require_once __DIR__ . '/config_db.php';
 require_once __DIR__ . '/../vendor/autoload.php';
 
 class Database {

@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS `cameo_db`.`PRODUCT` (
   `product_price` DECIMAL(5,2) NOT NULL,
   `product_photo_filename` VARCHAR(150) NULL,
   `product_ingredients` VARCHAR(250) NULL,
-  `product_type` ENUM('gateau-entier','gateau-part', 'boissons-chaudes', 'boissons-froides', 'thes-verts', 'thes-noirs', 'infusions', 'rooibos', 'goodies') NOT NULL,
+  `product_type` ENUM('gateau-entier','gateau-part', 'boissons-chaudes', 'boissons-froides', 'thes-verts', 'thes-noirs', 'infusions', 'rooibos', 'goodies', 'sachet', 'glaces') NOT NULL,
   PRIMARY KEY (`id_product`));
 
 CREATE TABLE IF NOT EXISTS `cameo_db`.`CLIENT` (
@@ -43,6 +43,7 @@ CREATE TABLE IF NOT EXISTS `cameo_db`.`ACTIVITY` (
   `activity_places` INT NULL,
   `activity_price` DECIMAL(5,2) NOT NULL,
   `activity_description` TEXT NOT NULL,
+  `activity_featured` BOOLEAN DEFAULT FALSE,
   PRIMARY KEY (`id_activity`));
 
 CREATE TABLE IF NOT EXISTS `cameo_db`.`COLLECTION` (
@@ -83,9 +84,11 @@ CREATE TABLE IF NOT EXISTS `cameo_db`.`contain` (
     ON DELETE CASCADE
     ON UPDATE CASCADE);
 
-CREATE TABLE IF NOT EXISTS `cameo_db`.`book` (
+CREATE TABLE IF NOT EXISTS `cameo_db`.`booking` (
   `client_id` INT NOT NULL,
   `activity_id` INT NOT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`client_id`, `activity_id`),
   CONSTRAINT `fk_book_client`
     FOREIGN KEY (`client_id`)
@@ -97,3 +100,9 @@ CREATE TABLE IF NOT EXISTS `cameo_db`.`book` (
     REFERENCES `cameo_db`.`ACTIVITY` (`id_activity`)
     ON DELETE CASCADE
     ON UPDATE CASCADE);
+
+    CREATE TABLE IF NOT EXISTS `cameo_db`.`image_bank` (
+    `id_image` INT PRIMARY KEY AUTO_INCREMENT,
+    `image_name` VARCHAR(100),
+    `image_url` VARCHAR(255)
+);

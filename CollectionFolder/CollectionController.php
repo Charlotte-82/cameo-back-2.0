@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/Collection.php';
 require_once __DIR__ . '/CollectionService.php';
-require_once __DIR__ . '/../ParentFiles/ParentController.php';
+require_once __DIR__ . '/../ParentFiles/ControllerParent.php';
 
 class CollectionController extends ParentController {
 

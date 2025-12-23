@@ -11,13 +11,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit();
 }
 
-
 require_once 'vendor/autoload.php';
 
 require_once __DIR__ . '/config/database.php';
 
-header('Content-Type: application/json'); 
+$database = new Database();
+$db = $database->getConnection(); 
 
+header('Content-Type: application/json'); 
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $segments = explode('/', trim($uri, '/'));
@@ -32,59 +33,29 @@ if (!empty($segments) && $segments[0] === $base) {
 $resource = $segments[0] ?? null;
 
 switch ($resource) {
-    case 'media':
-        require_once __DIR__ . '/routes/media.php';
+    case 'product':
+        require_once __DIR__ . '/ProductFolder/ProductRoutes.php';
         break;
-    case 'glaces':
-        require_once __DIR__ . '/routes/glacesRoutes.php';
+    case 'activity':
+        require_once __DIR__ . '/ActivityFolder/ActivityRoutes.php';
         break;
-    case 'boissonsfroides':
-        require_once __DIR__ . '/routes/boissonsFroidesRoutes.php';
+    case 'booking':
+        require_once __DIR__ . '/BookingFolder/BookingRoutes.php';
         break;
-    case 'boissonschaudes':
-        require_once __DIR__ . '/routes/boissonsChaudesRoutes.php';
+    case 'article':
+        require_once __DIR__ . '/ArticleFolder/ArticleRoutes.php';
         break;
-    case 'cakes':
-        require_once __DIR__ . '/routes/cakeRoutes.php';
+    case 'client':
+        require_once __DIR__ . '/ClientFolder/ClientRoutes.php';
         break;
-    case 'users':
-        require_once __DIR__ . '/routes/userRoutes.php';
+    case 'collection':
+        require_once __DIR__ . '/CollectionFolder/CollectionRoutes.php';
         break;
-    case 'workshops':
-        require_once __DIR__ . '/routes/workshopRoutes.php';
+    case 'comment':
+        require_once __DIR__ . '/CommentFolder/CommentRoutes.php';
         break;
-    case 'events':
-        require_once __DIR__ . '/routes/eventRoutes.php';
-        break;
-    case 'articles':
-        require_once __DIR__ . '/routes/articleRoutes.php';
-        break;
-    case 'comments':
-        require_once __DIR__ . '/routes/commentRoutes.php';
-        break;
-    case 'reservations':
-        require_once __DIR__ . '/routes/reservationRoutes.php';
-        break;
-    case 'wpastry':
-        require_once __DIR__ . '/routes/wpastry.php';
-        break;
-    case 'highlight':
-        require_once __DIR__ . '/routes/highlightRoutes.php';
-        break;
-    case 'upcoming':
-        require_once __DIR__ . '/routes/upcomingRoutes.php';
-        break;
-    case 'auth':
-        require_once __DIR__ . '/routes/authRoutes.php';
-        break;
-    case 'collections':
-        require_once __DIR__ . '/routes/collectionRoutes.php';
-        break;
-    case 'thes':
-        require_once __DIR__ . '/routes/teaRoutes.php';
-        break;
-    case 'fullcakes':
-        require_once __DIR__ . '/routes/fullcakeRoutes.php';
+    case 'contain':
+        require_once __DIR__ . '/CollectionFolder/ContainRoutes.php';
         break;
 
     default:

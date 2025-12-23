@@ -1,6 +1,6 @@
 <?php
 
-Header("Access-Control-Allow-Origin: http://localhost:5173");
+Header("Access-Control-Allow-Origin: http://localhost:5173/");
 Header("Access-Control-Allow-Credentials: true");
 Header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
 Header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With");
@@ -24,33 +24,27 @@ $audience_claim = JWT_AUDIENCE;
 
 $data = json_decode(file_get_contents("php://input"));
 
-if (!isset($data->lastname) || !isset($data->password)) {
+if (!isset($data->name) || !isset($data->password)) {
     http_response_code(400);
     echo json_encode(["message" => "Données manquantes."]);
     exit();
 }
 
-$lastname = $data->lastname;
+$name = $data->name;
 $password = $data->password;
 
-$stmt = $pdo->prepare("SELECT * FROM users WHERE lastname = :lastname");
-$stmt->bindParam(':lastname', $lastname);
+$stmt = $pdo->prepare("SELECT * FROM admin WHERE name = :name LIMIT 1");
+$stmt->bindParam(':name', $name);
 $stmt->execute();
-$user = $stmt->fetch(PDO::FETCH_ASSOC);
+$admin = $stmt->fetch(PDO::FETCH_ASSOC);
 
-if (!$user) {
+if (!$admin) {
     http_response_code(401);
-    echo json_encode(["message" => "Identifiants invalides."]);
+    echo json_encode(["message" => "Identifiants invalides (nom inconnu)."]);
     exit();
 }
 
-if (!$user['is_admin']) {
-    http_response_code(403);
-    echo json_encode(["message" => "Accès refusé."]);
-    exit();
-}
-
-if ($user && password_verify($password, $user['password'])) {
+if (password_verify($password, $admin['password'])) {
     $issuer_claim = JWT_ISSUER;
     $audience_claim = JWT_AUDIENCE; 
     $issuedat_claim = time(); 
@@ -64,8 +58,8 @@ if ($user && password_verify($password, $user['password'])) {
         "nbf" => $notbefore_claim,
         "exp" => $expire_claim,
         "data" => [
-            "id" => $user['id_user'],
-            "lastname" => $user['lastname']
+            "id" => $admin['id'],
+            "name" => $admin['name']
         ]
     ];
 
@@ -77,6 +71,6 @@ if ($user && password_verify($password, $user['password'])) {
     ]);
 } else {
     http_response_code(401);
-    echo json_encode(["message" => "Identifiants invalides."]);
+    echo json_encode(["message" => "Identifiants invalides (mauvais mot de passe)."]);
 }
 ?>

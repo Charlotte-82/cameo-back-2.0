@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/Activity.php';
 require_once __DIR__ . '/ActivityService.php';
-require_once __DIR__ . '/../ParentFiles/ParentController.php';
+require_once __DIR__ . '/../ParentFiles/ControllerParent.php';
 
 class ActivityController extends ParentController {
 
@@ -67,6 +67,8 @@ class ActivityController extends ParentController {
                 'activity_places'      => $data['places'] ?? null,
                 'activity_price'       => $data['price'] ?? null,
                 'activity_description' => $data['description'] ?? null,
+                'activity_contributor' => $data['contributor'] ?? null,
+                'activity_featured'    => $data['featured'] ?? null,
             ]);
 
             $id = $this->service->create($activity);
@@ -106,6 +108,8 @@ class ActivityController extends ParentController {
                 'activity_places'      => $data['places'] ?? $existing->getActivityPlaces(),
                 'activity_price'       => $data['price'] ?? $existing->getActivityPrice(),
                 'activity_description' => $data['description'] ?? $existing->getActivityDescription(),
+                'activity_contributor' => $data['contributor'] ?? $existing->getActivityContributor(),
+                'activity_featured'    => $data['featured'] ?? $existing->getActivityFeatured(),
             ]);
 
             $this->service->update($activity);
@@ -115,6 +119,15 @@ class ActivityController extends ParentController {
             $this->error($e->getMessage(), 400);
         } catch (Exception $e) {
             $this->error($e->getMessage(), 500);
+        }
+    }
+
+    public function makeFeatured(int $id): void {
+        $success = $this->service->setFeatured($id);
+        if ($success) {
+            $this->json(['message' => "Activité mise à la une."]);
+        } else {
+            $this->error("Erreur lors de la mise à jour.", 500);
         }
     }
 
@@ -146,6 +159,8 @@ class ActivityController extends ParentController {
             ':places'      => $a->getActivityPlaces(),
             ':price'       => $a->getActivityPrice(),
             ':description' => $a->getActivityDescription(),
+            ':contributor' => $a->getActivityContributor(),
+            ':featured'    => $a->getActivityFeatured(),
                
         ];
     }
