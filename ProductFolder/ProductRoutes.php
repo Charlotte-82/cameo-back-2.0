@@ -50,27 +50,16 @@ if (isset($segments[2]) && is_numeric($segments[2])) {
  */
 
 $input = [];
-// $raw = file_get_contents('php://input');
-// if ($raw !== false && strlen($raw) > 0) {
-//     $input = json_decode($raw, true);
-//     if (json_last_error() !== JSON_ERROR_NONE) {
-//         http_response_code(400);
-//         echo json_encode(['error' => 'Le contenu JSON est invalide']);
-//         exit;
-//     }
-// }
 
 if (!empty($_POST)) {
     $input = $_POST;
 } else {
-    // 2. Sinon, on regarde si on a reçu du JSON
     $raw = file_get_contents('php://input');
     if ($raw !== false && strlen($raw) > 0) {
         $input = json_decode($raw, true) ?? [];
     }
 }
 
-// Détection de la méthode simulée (PUT via POST)
 if ($method === 'POST' && isset($input['_method']) && $input['_method'] === 'PUT') {
     $method = 'PUT';
 }

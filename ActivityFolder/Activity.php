@@ -32,7 +32,7 @@ class Activity {
         $this->setPrice($data['activity_price'] ?? null);
         $this->setDescription($data['activity_description']) ?? null;
         $this->contributor = $data['activity_contributor'] ?? null;
-        $this->featured = isset($data['is_featured']) ? (bool)$data['is_featured'] : false;
+        $this->featured = isset($data['activity_featured']) ? (bool)$data['activity_featured'] : false;
     }
 
 /**

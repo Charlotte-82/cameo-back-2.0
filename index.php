@@ -57,6 +57,12 @@ switch ($resource) {
     case 'contain':
         require_once __DIR__ . '/CollectionFolder/ContainRoutes.php';
         break;
+    case 'media':
+        require_once __DIR__ . '/MediaFolder/MediaRoutes.php';
+        break;
+    case 'weekly':
+        require_once __DIR__ . '/WeeklyFolder/WeeklyRoutes.php';
+        break;
 
     default:
         http_response_code(404);

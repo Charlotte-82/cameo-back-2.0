@@ -106,6 +106,27 @@ class ActivityService {
     }
 
     /**
+     * Met à jour le statut 'featured' d'une activité.
+     * @throws Exception
+     */
+    public function updateFeaturedStatus(int $id): bool {
+        try {
+            $this->db->beginTransaction();
+
+            $this->db->exec("UPDATE ACTIVITY SET activity_featured = 0");
+
+            $stmt = $this->db->prepare("UPDATE ACTIVITY SET activity_featured = 1 WHERE id_activity = :id");
+            $stmt->execute([':id' => $id]);
+
+            $this->db->commit();
+            return true;
+        } catch (Exception $e) {
+            $this->db->rollBack();
+            return false;
+        }
+    }
+
+    /**
      * Supprime une activité
      */
     public function delete(int $id): bool {
