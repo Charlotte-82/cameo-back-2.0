@@ -123,11 +123,12 @@ class ActivityController extends ParentController {
     }
 
     public function makeFeatured(int $id): void {
-        $success = $this->service->setFeatured($id);
+        $success = $this->service->updateFeaturedStatus($id);
+
         if ($success) {
-            $this->json(['message' => "Activité mise à la une."]);
+            $this->json(['message' => "Page d'accueil mise à jour."]);
         } else {
-            $this->error("Erreur lors de la mise à jour.", 500);
+            $this->error("Erreur lors de la mise à jour", 500);
         }
     }
 
@@ -160,8 +161,7 @@ class ActivityController extends ParentController {
             ':price'       => $a->getActivityPrice(),
             ':description' => $a->getActivityDescription(),
             ':contributor' => $a->getActivityContributor(),
-            ':featured'    => $a->getActivityFeatured(),
-               
+            ':featured'    => $a->getActivityFeatured(),     
         ];
     }
 

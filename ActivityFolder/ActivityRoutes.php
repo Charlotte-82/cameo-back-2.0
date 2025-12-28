@@ -96,13 +96,21 @@ try {
          * Nécessite obligatoirement un ID dans l'URL.
          */
         case 'PUT':
-        case 'PATCH':
             if ($id === null) {
                 http_response_code(400);
                 echo json_encode(['error' => 'Mise à jour impossible, ID manquant']);
                 exit;
             }
             $controller->update((int)$id, $input);
+            break;
+
+        case 'PATCH':
+            if ($id === null) {
+                http_response_code(400);
+                echo json_encode(['error' => 'Mise à jour impossible, ID manquant']);
+                exit;
+            }
+            $controller->makeFeatured((int)$id);
             break;
 
         /**

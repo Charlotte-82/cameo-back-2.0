@@ -101,8 +101,19 @@ CREATE TABLE IF NOT EXISTS `cameo_db`.`booking` (
     ON DELETE CASCADE
     ON UPDATE CASCADE);
 
-    CREATE TABLE IF NOT EXISTS `cameo_db`.`image_bank` (
-    `id_image` INT PRIMARY KEY AUTO_INCREMENT,
+    CREATE TABLE IF NOT EXISTS `cameo_db`.`media` (
+    `id_media` INT PRIMARY KEY AUTO_INCREMENT,
     `image_name` VARCHAR(100),
-    `image_url` VARCHAR(255)
-);
+    `image_url` VARCHAR(255),
+    `image_featured` BOOLEAN DEFAULT FALSE,
+    `image_weekly` BOOLEAN DEFAULT FALSE),
+    `video_url` VARCHAR(255),
+    `youtube_url` VARCHAR(255);
+
+    CREATE TABLE IF NOT EXISTS `cameo_db`.`weekly` (
+      `id_weekly` INT(1) PRIMARY KEY, 
+      `weekly_name` VARCHAR(150), 
+      `weekly_price` DECIMAL(5.2), 
+      `weekly_filmtitle` VARCHAR(255), 
+      `weekly_filmreal` VARCHAR(255), 
+      `weekly_filmdate` VARCHAR(50));

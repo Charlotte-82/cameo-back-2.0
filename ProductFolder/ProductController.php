@@ -53,11 +53,6 @@ class ProductController extends ParentController {
      */
     public function create(?array $data): void {
 
-        // $data = $this->getJsonBody();
-        // if (!$data) {
-        //     return;
-        // }
-
         if (!$data) {
             $data = $_POST;
         }
@@ -95,10 +90,6 @@ class ProductController extends ParentController {
      * PUT /product/{id}
      */
     public function update(int $id, array $data): void {
-        // $data = $this->getJsonBody();
-        // if (!$data) {
-        //     return;
-        // }
 
         $existing = $this->service->getProductById($id);
         if (!$existing) {
