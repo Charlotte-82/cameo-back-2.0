@@ -9,3 +9,4 @@ config.php
 x prod config/
 test.php
 mdp.php
+config/config_db.php

@@ -63,6 +63,9 @@ switch ($resource) {
     case 'weekly':
         require_once __DIR__ . '/WeeklyFolder/WeeklyRoutes.php';
         break;
+    case 'auth':
+        require_once __DIR__ . '/AuthFolder/AuthRoutes.php';
+        break;
 
     default:
         http_response_code(404);

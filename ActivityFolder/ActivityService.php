@@ -160,16 +160,32 @@ class ActivityService {
     }
 
     /**
-     * Récupère toutes les activités
+     * Récupère toutes les activités avec le nombre de places restantes
      */
-    public function getAllActivities(): array {
-        $stmt = $this->db->query("SELECT * FROM ACTIVITY ORDER BY activity_type ASC");
-        $activities = [];
-        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $activities[] = new Activity($row);
-        }
-        return $activities;
+   public function getAllWithRemainingPlaces(): array {
+    $stmt = $this->db->prepare("
+        SELECT 
+            A.*,
+            (A.activity_places - COALESCE(SUM(B.places_reserved), 0)) AS remaining_places
+        FROM ACTIVITY A
+        LEFT JOIN BOOKING B ON B.activity_id = A.id_activity
+        GROUP BY A.id_activity
+    ");
+
+    $stmt->execute();
+    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $activities = [];
+
+    foreach ($rows as $row) {
+        $activity = new Activity($row);
+        $activity->setRemainingPlaces((int) $row['remaining_places']);
+        $activities[] = $activity;
     }
+
+    return $activities;
+}
+
 
     /**
      * Désigne l'activité affichée en page d'accueil

@@ -17,7 +17,7 @@ class ActivityController extends ParentController {
      * GET /activity
      */
     public function list(): void {
-        $activities = $this->service->getAllActivities();
+        $activities = $this->service->getAllWithRemainingPlaces();
         $this->json($this->serializeArray($activities));
     }
 
@@ -161,7 +161,8 @@ class ActivityController extends ParentController {
             ':price'       => $a->getActivityPrice(),
             ':description' => $a->getActivityDescription(),
             ':contributor' => $a->getActivityContributor(),
-            ':featured'    => $a->getActivityFeatured(),     
+            ':featured'    => $a->getActivityFeatured(),
+            'remaining_places' => $a->getRemainingPlaces()   
         ];
     }
 

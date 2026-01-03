@@ -14,85 +14,192 @@ class BookingService {
     }
 
     /**
-     * Crée une réservation en base avec transaction.
+     * Crée une réservation en base avec transaction avec gestion du nombre de places.
      * @param Booking $booking
      * @return getBookingId ID composite de la réservation créée
      * @throws Exception si une erreur survient
      */
-    public function create(Booking $booking): array {
-        try {
-            $this->db->beginTransaction();
+   public function create(Booking $booking): array
+{
+    try {
+        $this->db->beginTransaction();
 
-            $stmt = $this->db->prepare("
-                INSERT INTO BOOKING
-                (client_id, activity_id, created_at, updated_at)
-                VALUES (:client, :activity, :created, :updated)
-            ");
+        $stmt = $this->db->prepare("
+            SELECT activity_places
+            FROM ACTIVITY
+            WHERE id_activity = :activity
+        ");
+        $stmt->execute([':activity' => $booking->getBookingActivity()]);
+        $capacity = $stmt->fetchColumn();
 
-            $stmt->execute([
-                ':client'    => $booking->getBookingClient(),
-                ':activity'  => $booking->getBookingActivity(),
-                ':created'   => $booking->getCreatedAt()->format('Y-m-d H:i:s'),
-                ':updated'   => $booking->getUpdatedAt()->format('Y-m-d H:i:s'),
-            ]);
-
-            $this->db->commit();
-
-            return $booking->getBookingId();
-
-        } catch (Exception $e) {
-            $this->db->rollBack();
-            throw $e;
+        if ($capacity === false) {
+            throw new Exception("Activité introuvable.");
         }
+
+        $stmt = $this->db->prepare("
+            SELECT COALESCE(SUM(places_reserved), 0)
+            FROM BOOKING
+            WHERE activity_id = :activity
+        ");
+        $stmt->execute([':activity' => $booking->getBookingActivity()]);
+        $reserved = (int) $stmt->fetchColumn();
+
+        $remaining = max(0, $capacity - $reserved);
+
+        if ($booking->getPlaces() > $remaining) {
+            throw new Exception("Plus assez de places disponibles.");
+        }
+
+        $stmt = $this->db->prepare("
+            INSERT INTO BOOKING
+            (client_id, activity_id, places_reserved, created_at, updated_at)
+            VALUES (:client, :activity, :places, :created, :updated)
+        ");
+
+        $stmt->execute([
+            ':client'   => $booking->getBookingClient(),
+            ':activity' => $booking->getBookingActivity(),
+            ':places'   => $booking->getPlaces(),
+            ':created'  => $booking->getCreatedAt()->format('Y-m-d H:i:s'),
+            ':updated'  => $booking->getUpdatedAt()->format('Y-m-d H:i:s'),
+        ]);
+
+        $this->db->commit();
+        return $booking->getBookingId();
+
+    } catch (Exception $e) {
+        $this->db->rollBack();
+        throw $e;
     }
+}
 
     /**
-     * Met à jour une réservation avec transaction.
+     * Met à jour une réservation avec transaction avec gestion du nombre de places.
      * @param Booking $booking
      * @return bool succès
      * @throws Exception
      */
     public function update(Booking $booking): bool {
-        try {
-            $this->db->beginTransaction();
 
-            $stmt = $this->db->prepare("
-                UPDATE BOOKING SET
-                    created_at = :created,
-                    updated_at = :updated
-                WHERE client_id = :client AND activity_id = :activity
-            ");
+    try {
+        $this->db->beginTransaction();
 
-            $success = $stmt->execute([
-                ':created'   => $booking->getCreatedAt()->format('Y-m-d H:i:s'),
-                ':updated'   => $booking->getUpdatedAt()->format('Y-m-d H:i:s'),
-                ':client'    => $booking->getBookingClient(),
-                ':activity'  => $booking->getBookingActivity(),
-            ]);
-
-            $this->db->commit();
-            return $success;
-
-        } catch (Exception $e) {
-            $this->db->rollBack();
-            throw $e;
-        }
-    }
-
-    /**
-     * Supprime une réservation à partir de la clé composite
-     */
-    public function delete(int $client, int $activity): bool {
         $stmt = $this->db->prepare("
-            DELETE FROM BOOKING
+            SELECT places_reserved 
+            FROM BOOKING
+            WHERE client_id = :client AND activity_id = :activity
+            FOR UPDATE
+        ");
+        $stmt->execute([
+            ':client'   => $booking->getBookingClient(),
+            ':activity' => $booking->getBookingActivity()
+        ]);
+
+        $old = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$old) {
+            throw new Exception("Réservation introuvable.");
+        }
+
+        $oldPlaces = (int) $old['places_reserved'];
+        $newPlaces = $booking->getPlaces();
+
+        $diff = $newPlaces - $oldPlaces;
+
+        $stmt = $this->db->prepare("
+            SELECT activity_places
+            FROM ACTIVITY
+            WHERE id_activity = :activity
+            FOR UPDATE
+        ");
+        $stmt->execute([':activity' => $booking->getBookingActivity()]);
+        $activity = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$activity) {
+            throw new Exception("Activité introuvable.");
+        }
+
+        $stmt = $this->db->prepare("
+            SELECT COALESCE(SUM(places_reserved), 0)
+            FROM BOOKING
+            WHERE activity_id = :activity
+            AND NOT (client_id = :client)
+        ");
+        $stmt->execute([
+            ':activity' => $booking->getBookingActivity(),
+            ':client'   => $booking->getBookingClient()
+        ]);
+
+        $reserved = (int) $stmt->fetchColumn();
+
+        $remaining = $activity['activity_places'] - $reserved;
+
+        if ($newPlaces > $remaining) {
+            throw new Exception("Nombre de places insuffisant.");
+        }
+
+
+        $stmt = $this->db->prepare("
+            UPDATE BOOKING SET
+                places_reserved = :places,
+                updated_at = :updated
             WHERE client_id = :client AND activity_id = :activity
         ");
 
-        return $stmt->execute([
-        ':client'   => $client,
-        ':activity' => $activity,
+        $success = $stmt->execute([
+            ':places'   => $newPlaces,
+            ':updated'  => $booking->getUpdatedAt()->format('Y-m-d H:i:s'),
+            ':client'   => $booking->getBookingClient(),
+            ':activity' => $booking->getBookingActivity()
         ]);
+
+        $this->db->commit();
+        return $success;
+
+    } catch (Exception $e) {
+        $this->db->rollBack();
+        throw $e;
     }
+}
+
+
+    /**
+     * Supprime une réservation à partir de la clé composite avec gestion du nombre de places.
+     */
+    public function delete(int $client, int $activity): bool {
+
+    try {
+        $this->db->beginTransaction();
+        $stmt = $this->db->prepare("
+            SELECT places_reserved 
+            FROM BOOKING 
+            WHERE client_id = :client AND activity_id = :activity
+        ");
+        $stmt->execute([':client' => $client, ':activity' => $activity]);
+        $booking = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$booking) {
+            throw new Exception("Réservation introuvable.");
+        }
+
+        $stmt = $this->db->prepare("
+            DELETE FROM BOOKING 
+            WHERE client_id = :client AND activity_id = :activity
+        ");
+        $success = $stmt->execute([
+            ':client'   => $client,
+            ':activity' => $activity
+        ]);
+
+        $this->db->commit();
+        return $success;
+
+    } catch (Exception $e) {
+        $this->db->rollBack();
+        throw $e;
+    }
+}
+
 
     /**
     * Récupère une réservation par ID composite

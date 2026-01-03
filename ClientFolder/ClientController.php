@@ -88,38 +88,92 @@ class ClientController extends ParentController {
     /**
      * PUT /client/{id}
      */
-    public function update(int $id): void {
-        $data = $this->getJsonBody();
-        if (!$data) {
+
+public function update(int $id, array $body): void {
+    header('Content-Type: application/json');
+    
+    try {
+        // Récupérer le client existant
+        $client = $this->service->getById($id);
+        
+        if (!$client) {
+            http_response_code(404);
+            echo json_encode(['error' => 'Client non trouvé']);
             return;
         }
-
-        $existing = $this->service->getClientById($id);
-        if (!$existing) {
-            $this->error("Utilisateur introuvable.", 404);
-            return;
+        
+        // Préparer les données à mettre à jour
+        $updateData = [
+            'client_firstname' => $body['client_firstname'] ?? $client['client_firstname'],
+            'client_lastname' => $body['client_lastname'] ?? $client['client_lastname'],
+            'client_mail' => $body['client_mail'] ?? $client['client_mail'],
+            'client_telephone' => $body['client_telephone'] ?? $client['client_telephone'],
+            'client_newsletter_agreement' => isset($body['client_newsletter_agreement']) 
+                ? (int)$body['client_newsletter_agreement'] 
+                : $client['client_newsletter_agreement'],
+            'product_id' => isset($body['product_id']) ? $body['product_id'] : $client['product_id'],
+        ];
+        
+        // Hacher le mot de passe UNIQUEMENT s'il est fourni et non vide
+        if (!empty($body['client_password'])) {
+            $updateData['client_password'] = password_hash($body['client_password'], PASSWORD_DEFAULT);
         }
-
-        try {
-            $client = new Client([
-                'id_client'          => $id,
-                'client_firstname'   => $data['firstname'] ?? $existing->getFirstname(),
-                'client_lastname'    => $data['lastname'] ?? $existing->getLastname(),
-                'client_mail'        => $data['mail'] ?? $existing->getMail(),
-                'client_telephone'   => $data['tel'] ?? $existing->getTel(),
-                'client_newsletter_agreement' => $data['newsletter'] ?? $existing->getNewsletter(),
-                'product_id'         => $data['product_id'] ?? $existing->getFavoriteProductId(),
+        
+        $updated = $this->service->update($id, $updateData);
+        
+        if ($updated) {
+            // Récupérer les données mises à jour
+            $updatedClient = $this->service->getById($id);
+            unset($updatedClient['client_password']);
+            
+            http_response_code(200);
+            echo json_encode([
+                'message' => 'Client mis à jour avec succès',
+                'client' => $updatedClient
             ]);
-
-            $this->service->update($client);
-            $this->json(['message' => "Utilisateur mis à jour.", 'id' => $id]);
-
-        } catch (InvalidArgumentException $e) {
-            $this->error($e->getMessage(), 400);
-        } catch (Exception $e) {
-            $this->error($e->getMessage(), 500);
+        } else {
+            http_response_code(500);
+            echo json_encode(['error' => 'Échec de la mise à jour']);
         }
+    } catch (Exception $e) {
+        http_response_code(500);
+        echo json_encode(['error' => $e->getMessage()]);
     }
+}
+
+    // public function update(int $id): void {
+    //     $data = $this->getJsonBody();
+    //     if (!$data) {
+    //         return;
+    //     }
+
+    //     $existing = $this->service->getClientById($id);
+    //     if (!$existing) {
+    //         $this->error("Utilisateur introuvable.", 404);
+    //         return;
+    //     }
+
+    //     try {
+    //         $client = new Client([
+    //             'id_client'          => $id,
+    //             'client_firstname'   => $data['firstname'] ?? $existing->getFirstname(),
+    //             'client_lastname'    => $data['lastname'] ?? $existing->getLastname(),
+    //             'client_mail'        => $data['mail'] ?? $existing->getMail(),
+    //             'client_telephone'   => $data['tel'] ?? $existing->getTel(),
+    //             'client_newsletter_agreement' => $data['newsletter'] ?? $existing->getNewsletter(),
+    //             'product_id'         => $data['product_id'] ?? $existing->getFavoriteProductId(),
+    //             'client_password'    => $data['password'] ?? $existing->getPassword(),
+    //         ]);
+
+    //         $this->service->update($client);
+    //         $this->json(['message' => "Utilisateur mis à jour.", 'id' => $id]);
+
+    //     } catch (InvalidArgumentException $e) {
+    //         $this->error($e->getMessage(), 400);
+    //     } catch (Exception $e) {
+    //         $this->error($e->getMessage(), 500);
+    //     }
+    // }
 
     /**
      * DELETE /client/{id}
