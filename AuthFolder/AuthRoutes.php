@@ -4,8 +4,8 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../services/AuthService.php';
-require_once __DIR__ . '/../controllers/AuthController.php';
+require_once __DIR__ . '/AuthService.php';
+require_once __DIR__ . '/AuthController.php';
 
 $db = (new Database())->getConnection();
 $authController = new AuthController(new AuthService($db));
@@ -27,7 +27,7 @@ switch ($segments[2] ?? '') {
         break;
 
     case 'logout':
-        if ($method === 'POST') {
+        if ($method === 'POST' || $method === 'GET') {
             $authController->logout();
         } else {
             http_response_code(405);

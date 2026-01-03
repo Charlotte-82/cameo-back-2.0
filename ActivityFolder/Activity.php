@@ -17,6 +17,7 @@ class Activity {
     private string $description;
     private string $contributor;
     private bool $featured;
+    private ?int $remainingPlaces = null;
 
 /**
  * Constructeur du modèle Activity.
@@ -33,6 +34,7 @@ class Activity {
         $this->setDescription($data['activity_description']) ?? null;
         $this->contributor = $data['activity_contributor'] ?? null;
         $this->featured = isset($data['activity_featured']) ? (bool)$data['activity_featured'] : false;
+        $this->remainingPlaces = $data['remaining_places'] ?? 0;
     }
 
 /**
@@ -99,6 +101,10 @@ class Activity {
         $this->description = $description;
     }
 
+    public function setRemainingPlaces(int $remainingPlaces): void {
+        $this->remainingPlaces = $remainingPlaces;
+    }
+
 /**
  * Getters que le service puisse faire des comparaisons.
  */
@@ -141,6 +147,10 @@ class Activity {
 
     public function getActivityFeatured() : bool {
         return $this->featured;
+    }
+
+    public function getRemainingPlaces(): ?int {
+        return $this->remainingPlaces;
     }
 
 }

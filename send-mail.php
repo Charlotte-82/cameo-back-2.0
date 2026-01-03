@@ -2,7 +2,7 @@
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-require __DIR__ . '/../vendor/autoload.php'; // adapte le chemin si besoin
+require __DIR__ . '/../vendor/autoload.php';
 
 header("Content-Type: application/json");
 
@@ -28,16 +28,14 @@ if (!$email) {
 try {
     $mail = new PHPMailer(true);
 
-    // ⚙️ Configuration SMTP
     $mail->isSMTP();
     $mail->Host       = 'mail.lecameo17.fr'; 
     $mail->SMTPAuth   = true;
     $mail->Username   = 'no-reply@lecameo17.fr';
-    $mail->Password   = MAIL_MDP; // ⚠️ utilise un mot de passe d'application si Gmail
+    $mail->Password   = MAIL_MDP;
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
     $mail->Port       = 465;
 
-    // 1️⃣ Mail au Caméo
     $mail->setFrom($email, "$prenom $nom");
     $mail->addAddress('lecameo17@gmail.com');
     $mail->Subject = "Nouveau message depuis le formulaire Caméo";
@@ -45,7 +43,6 @@ try {
 
     $mail->send();
 
-    // 2️⃣ Mail de confirmation à l’utilisateur
     $confirm = new PHPMailer(true);
     $confirm->isSMTP();
     $confirm->Host       = 'mail.lecameo17.fr';

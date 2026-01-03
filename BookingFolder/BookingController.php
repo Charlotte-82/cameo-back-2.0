@@ -64,32 +64,29 @@ class BookingController extends ParentController {
      * Création d’une réservation
      */
     public function create(): void {
+    $data = $this->getJsonBody();
+    if (!$data) return;
 
-        $data = $this->getJsonBody();
-        if (!$data) {
-            return;
-        }
+    try {
+        $booking = new Booking([
+            'client_id'       => $data['client_id'] ?? null,
+            'activity_id'     => $data['activity_id'] ?? null,
+            'places_reserved' => $data['places_reserved'] ?? null, 
+            'created_at'      => $data['created_at'] ?? null,
+            'updated_at'      => $data['updated_at'] ?? null,
+        ]);
 
-        try {
-            $booking = new Booking([
-                'client_id'       => $data['client'] ?? null,
-                'activity_id'       => $data['activity'] ?? null,
-                'created_at'         => $data['created'] ?? null,
-                'updated_at'      => $data['updated'] ?? null,
-            ]);
+        $id = $this->service->create($booking);
 
-            $id = $this->service->create($booking);
+        http_response_code(201);
+        $this->json(['message' => "Réservation créée."]);
 
-            http_response_code(201);
-            $this->json(['message' => "Réservation créée."]);
-
-        } catch (InvalidArgumentException $e) {
-            $this->error($e->getMessage(), 400);
-        } catch (Exception $e) {
-            $this->error($e->getMessage(), 500);
-        }
+    } catch (InvalidArgumentException $e) {
+        $this->error($e->getMessage(), 400);
+    } catch (Exception $e) {
+        $this->error($e->getMessage(), 500);
     }
-
+}
     /**
      * PUT /booking/{client}/{activity}
      */
@@ -107,10 +104,11 @@ class BookingController extends ParentController {
 
         try {
             $booking = new Booking([
-                'client_id'       => $data['client'] ?? $existing->getBookingClient(),
-                'activity_id'        => $data['activity'] ?? $existing->getBookingActivity(),
-                'created_at'       => $data['created'] ?? $existing->getCreatedAt(),
-                'updated_at'         => $data['updated'] ?? $existing->getUpdatedAt(),
+                'client_id'       => $client, 
+                'activity_id'     => $activity,
+                'places_reserved' => $data['places_reserved'] ?? $existing->getPlaces(),
+                'created_at'      => $existing->getCreatedAt()->format('Y-m-d H:i:s'),
+                'updated_at'      => date('Y-m-d H:i:s'),
             ]);
 
             $this->service->update($booking);
@@ -141,14 +139,16 @@ class BookingController extends ParentController {
     /**
      * SERIALIZATION
      */
-    private function serialize(Booking $b): array {
-        return [
-            ':client'          => $b->getBookingClient(),
-            ':activity'       => $b->getBookingActivity(),
-            ':created'        => $b->getCreatedAt(),
-            ':updated'       => $b->getUpdatedAt(),           
-        ];
-    }
+   private function serialize(Booking $b): array {
+    return [
+        'client'   => $b->getBookingClient(),
+        'activity' => $b->getBookingActivity(),
+        'places'   => $b->getPlaces(),
+        'created'  => $b->getCreatedAt()->format('c'),
+        'updated'  => $b->getUpdatedAt()->format('c'),
+    ];
+}
+
 
     private function serializeArray(array $bookings): array {
         return array_map(fn(Booking $b) => $this->serialize($b), $bookings);

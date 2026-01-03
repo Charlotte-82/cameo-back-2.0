@@ -60,45 +60,83 @@ class ClientService {
      * @return bool succès
      * @throws Exception
      */
-    public function update(Client $client): bool {
-        if ($client->getClientId() === 0) {
-            throw new InvalidArgumentException("Impossible de mettre à jour un client sans ID.");
-        }
 
-        try {
-            $this->db->beginTransaction();
-
-            $stmt = $this->db->prepare("
-                UPDATE CLIENT SET
-                    client_firstname = :firstname,
-                    client_lastname  = :lastname,
-                    client_mail      = :mail,
-                    client_telephone = :tel,
-                    client_newsletter_agreement = :newsletter,
-                    product_id       = :product_id,
-                    client_password  = :password
-                WHERE id_client = :id
-            ");
-
-            $success = $stmt->execute([
-                ':firstname' => $client->getFirstname(),
-                ':lastname'  => $client->getLastname(),
-                ':mail'      => $client->getMail(),
-                ':tel'       => $client->getTel(),
-                ':newsletter'=> $client->getNewsletter(),
-                ':product_id'=> $client->getFavoriteProductId(),
-                ':password'  => password_hash($client->getPassword(), PASSWORD_DEFAULT),
-                ':id'        => $client->getClientId(),
-            ]);
-
-            $this->db->commit();
-            return $success;
-
-        } catch (Exception $e) {
-            $this->db->rollBack();
-            throw $e;
-        }
+public function update(int $id, array $data): bool {
+    $fields = [];
+    $values = [];
+    
+    foreach ($data as $key => $value) {
+        $fields[] = "$key = ?";
+        $values[] = $value;
     }
+    
+    $values[] = $id;
+    
+    $sql = "UPDATE CLIENT SET " . implode(', ', $fields) . " WHERE id_client = ?";
+    $stmt = $this->db->prepare($sql);
+    
+    return $stmt->execute($values);
+}
+
+public function getById(int $id): ?array {
+    $stmt = $this->db->prepare("SELECT * FROM CLIENT WHERE id_client = ?");
+    $stmt->execute([$id]);
+    $client = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    if (!$client) {
+        return null;
+    }
+    
+    // Récupérer le nom du produit si existe
+    $client['product_name'] = null;
+    if (!empty($client['product_id'])) {
+        $stmtProduct = $this->db->prepare("SELECT product_name FROM PRODUCT WHERE id_product = ?");
+        $stmtProduct->execute([$client['product_id']]);
+        $client['product_name'] = $stmtProduct->fetchColumn() ?: null;
+    }
+    
+    return $client;
+}
+
+    // public function update(Client $client): bool {
+    //     if ($client->getClientId() === 0) {
+    //         throw new InvalidArgumentException("Impossible de mettre à jour un client sans ID.");
+    //     }
+
+    //     try {
+    //         $this->db->beginTransaction();
+
+    //         $stmt = $this->db->prepare("
+    //             UPDATE CLIENT SET
+    //                 client_firstname = :firstname,
+    //                 client_lastname  = :lastname,
+    //                 client_mail      = :mail,
+    //                 client_telephone = :tel,
+    //                 client_newsletter_agreement = :newsletter,
+    //                 product_id       = :product_id,
+    //                 client_password  = :password
+    //             WHERE id_client = :id
+    //         ");
+
+    //         $success = $stmt->execute([
+    //             ':firstname' => $client->getFirstname(),
+    //             ':lastname'  => $client->getLastname(),
+    //             ':mail'      => $client->getMail(),
+    //             ':tel'       => $client->getTel(),
+    //             ':newsletter'=> $client->getNewsletter(),
+    //             ':product_id'=> $client->getFavoriteProductId(),
+    //             ':password'  => password_hash($client->getPassword(), PASSWORD_DEFAULT),
+    //             ':id'        => $client->getClientId(),
+    //         ]);
+
+    //         $this->db->commit();
+    //         return $success;
+
+    //     } catch (Exception $e) {
+    //         $this->db->rollBack();
+    //         throw $e;
+    //     }
+    // }
 
     /**
      * Supprime un client

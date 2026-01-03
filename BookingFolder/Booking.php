@@ -9,8 +9,9 @@
 class Booking {
     private int $client;
     private int $activity;
+    private int $places;
     private DateTime $created;
-    private DateTime $updated;
+    private ?DateTime $updated;
 
 /**
  * Constructeur du modèle Booking.
@@ -19,6 +20,7 @@ class Booking {
     public function __construct(array $data) {
         $this->setBookingClient($data['client_id'] ?? 0);
         $this->setBookingActivity($data['activity_id'] ?? 0);
+        $this->setPlaces($data['places_reserved'] ?? 1);
         $this->setCreatedAt($data['created_at'] ?? null);
         $this->setUpdatedAt($data['updated_at'] ?? null);
     }
@@ -37,6 +39,11 @@ class Booking {
         $this->activity = $activity;
     }
 
+    public function setPlaces(int $places): void {
+        if ($places < 1) throw new InvalidArgumentException("Nombre de places invalide.");
+        $this->places = $places;
+    }
+
     public function setCreatedAt(?string $created): void {
         if ($created === null) {
             throw new InvalidArgumentException("La date de création de la réservation est requise.");
@@ -51,7 +58,8 @@ class Booking {
 
     public function setUpdatedAt(?string $updated): void {
         if ($updated === null) {
-            throw new InvalidArgumentException("La date de mise à jour de la réservation est requise.");
+            $this->updated = null;
+            return;
         }
 
         try {
@@ -60,6 +68,7 @@ class Booking {
             throw new InvalidArgumentException("Format DATETIME invalide : " . $updated);
         }
     }
+
 
 /**
  * Getters que le service puisse faire des comparaisons + un getter pour l'ID composite
@@ -78,6 +87,10 @@ class Booking {
 
     public function getBookingActivity(): int {
       return $this->activity;
+    }
+
+    public function getPlaces(): int {
+        return $this->places;
     }
 
     public function getCreatedAt(): DateTime {
