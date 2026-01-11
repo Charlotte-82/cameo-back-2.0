@@ -133,15 +133,28 @@ class ActivityService {
         $stmt = $this->db->prepare("DELETE FROM ACTIVITY WHERE id_activity = :id");
         return $stmt->execute([':id' => $id]);
     }
-
+    
     /**
-     * Récupère une activité par ID
-     */
+ * Récupère une activité par ID avec le nombre de places restantes
+ */
     public function getActivityById(int $id): ?Activity {
-        $stmt = $this->db->prepare("SELECT * FROM ACTIVITY WHERE id_activity = :id");
+        $stmt = $this->db->prepare("
+            SELECT 
+                A.*,
+                (A.activity_places - COALESCE(SUM(B.places_reserved), 0)) AS remaining_places
+            FROM ACTIVITY A
+            LEFT JOIN BOOKING B ON B.activity_id = A.id_activity
+            WHERE A.id_activity = :id
+            GROUP BY A.id_activity
+        ");
+        
         $stmt->execute([':id' => $id]);
         $data = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $data ? new Activity($data) : null;
+        
+        if (!$data) return null;
+        
+        $activity = new Activity($data);
+        return $activity;
     }
 
     /**

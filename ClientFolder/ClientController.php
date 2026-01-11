@@ -10,7 +10,8 @@ class ClientController extends ParentController {
     private ClientService $service;
 
     public function __construct(PDO $db) {
-        $this->service = new ClientService($db);
+        $mailService = new MailService();
+        $this->service = new ClientService($db, $mailService);
     }
 
     /**
@@ -74,6 +75,15 @@ class ClientController extends ParentController {
             ]);
 
             $id = $this->service->create($client);
+
+             try {
+            $this->service->handleCreationClientEmails(
+                $id,
+                $data
+            );
+        } catch (Exception $e) {
+            error_log("Erreur envoi email de création d'utilisateur: " . $e->getMessage());
+        }
 
             http_response_code(201);
             $this->json(['message' => "Utilisateur créé.", 'id' => $id]);

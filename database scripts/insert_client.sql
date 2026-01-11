@@ -1,0 +1,20 @@
+INSERT INTO `neso0983_cameo_db2`.`CLIENT` (`id_client`, `client_firstname`, `client_lastname`, `client_mail`, `client_telephone`, `client_newsletter_agreement`, `client_password`, `product_id`) VALUES
+
+(11, 'H', 'Peloille ', 'heloise.peloille@laposte.net', '0675542232', 1, '$2y$10$RT2LaT0lEC/uw8eZJ3auiu4OekAw6J5w3GDgFWY3BKN2MSwjWUZmK', 445),
+(17, 'Mathilde', 'Scotto', 'mathildescotto@laposte.net', '0674714073', 1, '$2y$10$zCf5JDPG/BVwWwGbfBO2luJBf2jLY.YDce./fTck2qonos/K4LpVy', 426),
+(18, 'Tristan', 'Jouberjean', 'tristan.jouberjean@gmail.com', '0660559980', 0,'$2y$10$OLk10wbUcTPKcSvhWgbOM.r.BUqvfHzKIGZr4V8UyjbBCoAC2jVNy', 444),
+(19, 'Evie', 'Lesenne', 'marie.lesenne@laposte.net', '0771609346', 1, '$2y$10$3BXbwGaD5yBwA55RidxaJOZY8Plagd/U/kr97B5eLshBxmURIwsqS', 430),
+(20, 'Maryse', 'Boisroux', 'maryseboisroux@me.com', '0663854905', 0, '$2y$10$iOm4UPEinO4YtDvG7tPwCOUMHhD5A3.KWCIsHnlGpFdI3Kx3p6OU6', 430),
+(21, 'Michelle', 'Le dorze', 'michours06@hotmail.fr', '0643978834', 1, '$2y$10$KPdP1VctZbY52.a3m8BlpeAmXeCOqaEUmOXahOXNCC41Ajwh2oOo.', 435),
+(22, 'Céline', 'Rousseau', '78rousseauceline@gmail.com', '0663106294', 1, '$2y$10$mMIHp.ahiK7rdA9JkBZ3/.o0mftE4wZAJdPE6PYSJv67wCrTZ0b9G', 430),
+(23, 'Charlotte', 'Régis', 'charlotteregis1@gmail.com', '0766261047', 1, '$2y$10$QuxbaRaVIgNUujGrXx56neruR///8lh3osbgLdeW0LhKOjyqpN8sW', 446),
+(24, 'Anne', 'Scotto', 'ann.scotto@laposte.net', '0677121031', 1, '$2y$10$zcxYflVH01.LxKnhQ3XOYuxFap1Zkaz4XyHUXlG2TI8Sb88urRcwa', 426),
+(25, 'Emmanuel', 'Roge ', 'pompoko.miyazaki@sfr.fr', '0614388186', 0, '$2y$10$LWj/pnnyCody551wP.jr9O3zLd6oFe92gYHOsuuwuXJ7aMwGPy5Jq', 437),
+(26, 'Gaëlle ', 'Durand', 'grspower@gmail.com', '0661633079', 0, '$2y$10$c/WQXx1LmNQWHg3QxX16oeJ0AsZlOUTUAtBP5a3qyXWPRyOxTtdSi', 449),
+(27, 'Christine', 'Porta-Nocida', 'lacarolane@gmail.com', '0626684725', 0, '$2y$10$sZMk2bEdGxqP8DFJ7oMwqe8cyfVe/oSWg3tBoBj5kYSEl0j./U9GW', 429),
+(28, 'Carole', 'Jacquot', 'carojac16@gmail.com', '0676688316', 0, '$2y$10$DZ3Zs51H.VJNP/Ed2Pl3w.I77fx/hYVi5C7TZ7yIXSHLkhnV1OILO', 428),
+(29, 'Denise', 'Barros Legrand', 'denise-christine@hotmail.com', '0783317472', 1, '$2y$10$kztbhWbfnhhMMu5lsU4l8uo74jKZikDhwduuqsIHweEoT38arO5vW', 427),
+(30, 'Alice', 'Bondet', 'alicebondet4@gmail.com', '0643845691', 0, '$2y$10$8WTA4YPH1lYljiuzxBFssOsqtuwLTsssnzIA2YXq95f7CSybdp18e', 435),
+(31, 'Clémence', 'Buchet', 'clemlaure@live.fr', '0628673610', 0, '$2y$10$QEuDNHsod9/O.QT/6IszDOeZbQJrn1c81G2/JRd9BHPJe4HMpQn5C', 427),
+(32, 'Mégane', 'Lefebvre', 'coquette.meg@gmail.com', '0672254998', 1, '$2y$10$FDa7f2k1QVlLDsep7Hi.TO4r3x3bfATu/m/aq1gu1OLFDO0rGKeWm', 445),
+(33, 'Camille', 'Noureau', 'cnoureau@laposte.net', '0647763027', 1, '$2y$10$VIVjhI3YwawO7tdTuQp49eSfZj8p3v.yuPg/iwaq/hlPDC.m4WZum', 424);

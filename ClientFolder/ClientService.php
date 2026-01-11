@@ -5,12 +5,17 @@
  * Gère toutes les opérations liées aux clients du salon de thé.
  * Fournit des méthodes CRUD et utilise des transactions pour la création et la mise à jour.
  */
+
+require_once __DIR__ . '/../MailingFolder/MailService.php';
+
 class ClientService {
 
     private PDO $db;
+    private MailService $mailService;
 
-    public function __construct(PDO $db) {
+    public function __construct(PDO $db, MailService $mailService) {
         $this->db = $db;
+        $this->mailService = $mailService;
     }
 
     /**
@@ -23,7 +28,6 @@ class ClientService {
         try {
             $this->db->beginTransaction();
 
-            // Vérifie si l'email existe déjà
             if ($this->getClientByMail($client->getMail())) {
                 throw new InvalidArgumentException("Un client avec cet email existe déjà.");
             }
@@ -98,46 +102,6 @@ public function getById(int $id): ?array {
     return $client;
 }
 
-    // public function update(Client $client): bool {
-    //     if ($client->getClientId() === 0) {
-    //         throw new InvalidArgumentException("Impossible de mettre à jour un client sans ID.");
-    //     }
-
-    //     try {
-    //         $this->db->beginTransaction();
-
-    //         $stmt = $this->db->prepare("
-    //             UPDATE CLIENT SET
-    //                 client_firstname = :firstname,
-    //                 client_lastname  = :lastname,
-    //                 client_mail      = :mail,
-    //                 client_telephone = :tel,
-    //                 client_newsletter_agreement = :newsletter,
-    //                 product_id       = :product_id,
-    //                 client_password  = :password
-    //             WHERE id_client = :id
-    //         ");
-
-    //         $success = $stmt->execute([
-    //             ':firstname' => $client->getFirstname(),
-    //             ':lastname'  => $client->getLastname(),
-    //             ':mail'      => $client->getMail(),
-    //             ':tel'       => $client->getTel(),
-    //             ':newsletter'=> $client->getNewsletter(),
-    //             ':product_id'=> $client->getFavoriteProductId(),
-    //             ':password'  => password_hash($client->getPassword(), PASSWORD_DEFAULT),
-    //             ':id'        => $client->getClientId(),
-    //         ]);
-
-    //         $this->db->commit();
-    //         return $success;
-
-    //     } catch (Exception $e) {
-    //         $this->db->rollBack();
-    //         throw $e;
-    //     }
-    // }
-
     /**
      * Supprime un client
      */
@@ -176,6 +140,122 @@ public function getById(int $id): ?array {
             $clients[] = new Client($row);
         }
         return $clients;
+    }
+
+    /**
+     * Envoi de mails de confirmation aux clients et à l'administrateur
+     */
+    public function handleCreationClientEmails(int $clientId, array $data): void {
+
+        $stmt = $this->db->prepare(
+            "SELECT id_client, client_firstname, client_lastname, client_mail 
+            FROM CLIENT 
+            WHERE id_client = :id"
+        );
+        $stmt->execute(['id' => $clientId]);
+        $client = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$client) {
+            error_log("Client introuvable pour mailing: $clientId");
+            return;
+        }
+
+        $this->sendCreationClientConfirmationEmail($client);
+        $this->sendAdminCreationNotificationEmail($client, $data);
+    }
+
+    /**
+     * Méthodes d'envoi des mails de confirmation
+     *
+     * @param array $client
+     * @return void
+     */
+
+    private function sendCreationClientConfirmationEmail(array $client): void {
+        $subject = "Confirmation de la création de votre compte sur le site du Caméo !";
+        $logoUrl = "https://www.lecameo17.fr/uploads/icone_rouge.png";
+        $logoUrl2 = "https://www.lecameo17.fr/uploads/logo_banner_rouge.png";
+
+        $body = "
+            <html>
+                <head>
+                    <meta charset='UTF-8'>
+                    <title>Confirmation de réservation</title>
+                </head>
+                <body style='background-color: #F5F5F5; padding: 20px;'>
+                    <table width='100%' cellspacing='0' cellpadding='0' align='center'>
+                        <tr>
+                            <td align='center'>
+                                <table width='600' cellspacing='0' cellpadding='0' style='background-color: #ffdfb7; padding: 20px; font-family: Arial, sans-serif; color: #333; border: solid 2px #000000'>
+                                    <tr>
+                                        <td align='center'>
+                                            <img src='{$logoUrl2}' alt='Logo du Caméo' style='width:150px; margin-bottom:20px;' />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>Bonjour <b>{$client['client_firstname']}</b>,</p>
+                                            <p>Félicitations ! 🎉 Votre compte a été créé avec succès</p>
+                                            <p>Vous pouvez dès maintenant aller réserver l'activité de votre choix. Rendez-vous sur le site pour voir le <a href='https://www.lecameo17.fr/agenda' style='color: #dd7300;'>programme</a>.</p>
+                                            <p>Pour accéder à toutes les informations concernant vos réservations ou pour les annuler, rendez-vous sur votre page de profil :</p>
+                                            <p><a href='https://www.lecameo17.fr/profile' style='color: #dd7300;'>Voir ma page de profil</a></p>
+                                            <hr>
+                                            <p style='font-size: 12px; color: #888;'>Le Caméo est ouvert du mercredi au samedi de 10h à 18h30 et le dimanche de 10h à 18h.</p>
+                                            <p style='font-size: 12px; color: #888;'>Pour toutes questions, n'hésitez à contacter le café par mail: lecameo17@gmail.com ou par messagerie sur Instagram ou Facebook @lecameo.17.</p>
+                                            <p style='font-size: 12px; color: #888;'>À très vite autour d'une tasse de thé 🫖 au Caméo ! 🍪🥧🍰</p>
+                                        </td>
+                                        <tr>
+                                            <td align='center'>
+                                                <img src='{$logoUrl}' alt='Logo du Caméo' style='width:60px; margin-top:10px;' />
+                                            </td>
+                                        </tr>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </body>
+            </html>";
+        $this->mailService->sendEmail($client['client_mail'], $subject, $body);
+    }
+
+    private function sendAdminCreationNotificationEmail(array $client): void {
+        $firstname = $client['client_firstname'] ?? 'Inconnu';
+        $lastname = $client['client_lastname'] ?? 'Inconnu';
+        $subject = "Nouveau compte client sur le site Le Caméo";
+        $body = "
+        <html>
+            <head>
+                <meta charset='UTF-8'>
+                <title>Nouveau compte client</title>
+            </head>
+            <body style='background-color: #F5F5F5; padding: 20px; font-family: Arial, sans-serif;'>
+                <table width='100%' cellspacing='0' cellpadding='0' align='center'>
+                    <tr>
+                        <td align='center'>
+                            <table width='600' cellspacing='0' cellpadding='0' style='background-color: #ffffff; padding: 20px; border: solid 2px #000000;'>
+                                <tr>
+                                    <td align='center'>
+                                        <img src='https://www.lecameo17.fr/uploads/logo_banner_rouge.png' alt='Logo du Caméo' style='width:150px; margin-bottom:20px;' />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <h3 style='color:#dd7300;'>Nouvelle création de compte en ligne 📩</h3>
+                                        <p>Un nouveau compte vient d’être enregistré sur le site.</p>
+                                        <p><b>Nouveau client :</b> {$firstname} {$lastname}</p>
+                                        <hr>
+                                        <p style='font-size: 12px; color: #888;'>Ce message est généré automatiquement par le site www.lecameo17.fr</p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </body>
+        </html>
+    ";
+        $this->mailService->sendEmail("lecameo17@gmail.com", $subject, $body);
     }
 }
 ?>

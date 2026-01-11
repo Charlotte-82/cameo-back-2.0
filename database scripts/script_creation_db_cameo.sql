@@ -1,7 +1,7 @@
-CREATE SCHEMA IF NOT EXISTS `cameo_db` DEFAULT CHARACTER SET utf8 ;
-USE `cameo_db` ;
+CREATE SCHEMA IF NOT EXISTS `neso0983_cameo_db2` DEFAULT CHARACTER SET utf8 ;
+USE `neso0983_cameo_db2` ;
 
-CREATE TABLE IF NOT EXISTS `cameo_db`.`PRODUCT` (
+CREATE TABLE IF NOT EXISTS `neso0983_cameo_db2`.`PRODUCT` (
   `id_product` INT NOT NULL AUTO_INCREMENT,
   `product_name` VARCHAR(150) NOT NULL UNIQUE,
   `product_price` DECIMAL(5,2) NOT NULL,
@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS `cameo_db`.`PRODUCT` (
   `product_type` ENUM('gateau-entier','gateau-part', 'boissons-chaudes', 'boissons-froides', 'thes-verts', 'thes-noirs', 'infusions', 'rooibos', 'goodies', 'sachet', 'glaces') NOT NULL,
   PRIMARY KEY (`id_product`));
 
-CREATE TABLE IF NOT EXISTS `cameo_db`.`CLIENT` (
+CREATE TABLE IF NOT EXISTS `neso0983_cameo_db2`.`CLIENT` (
   `id_client` INT NOT NULL AUTO_INCREMENT,
   `client_firstname` VARCHAR(150) NOT NULL,
   `client_lastname` VARCHAR(150) NOT NULL,
@@ -22,11 +22,11 @@ CREATE TABLE IF NOT EXISTS `cameo_db`.`CLIENT` (
   PRIMARY KEY (`id_client`),
   CONSTRAINT `fk_client_product`
     FOREIGN KEY (`product_id`)
-    REFERENCES `cameo_db`.`PRODUCT` (`id_product`)
+    REFERENCES `neso0983_cameo_db2`.`PRODUCT` (`id_product`)
     ON DELETE SET NULL
     ON UPDATE CASCADE);
 
-CREATE TABLE IF NOT EXISTS `cameo_db`.`ARTICLE` (
+CREATE TABLE IF NOT EXISTS `neso0983_cameo_db2`.`ARTICLE` (
   `id_article` INT NOT NULL AUTO_INCREMENT,
   `article_title` VARCHAR(250) NOT NULL UNIQUE,
   `article_content` TEXT NOT NULL,
@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS `cameo_db`.`ARTICLE` (
   `article_date` DATETIME NOT NULL,
   PRIMARY KEY (`id_article`));
 
-CREATE TABLE IF NOT EXISTS `cameo_db`.`ACTIVITY` (
+CREATE TABLE IF NOT EXISTS `neso0983_cameo_db2`.`ACTIVITY` (
   `id_activity` INT NOT NULL AUTO_INCREMENT,
   `activity_title` VARCHAR(150) NOT NULL,
   `activity_type` ENUM('event','workshop') NOT NULL,
@@ -43,15 +43,16 @@ CREATE TABLE IF NOT EXISTS `cameo_db`.`ACTIVITY` (
   `activity_places` INT NULL,
   `activity_price` DECIMAL(5,2) NOT NULL,
   `activity_description` TEXT NOT NULL,
+  `activity_contributor` VARCHAR(150) NULL,
   `activity_featured` BOOLEAN DEFAULT FALSE,
   PRIMARY KEY (`id_activity`));
 
-CREATE TABLE IF NOT EXISTS `cameo_db`.`COLLECTION` (
+CREATE TABLE IF NOT EXISTS `neso0983_cameo_db2`.`COLLECTION` (
   `id_collection` INT NOT NULL AUTO_INCREMENT,
   `collection_name` VARCHAR(45) NOT NULL UNIQUE,
   PRIMARY KEY (`id_collection`));
 
-CREATE TABLE IF NOT EXISTS `cameo_db`.`COMMENT` (
+CREATE TABLE IF NOT EXISTS `neso0983_cameo_db2`.`COMMENT` (
   `id_comment` INT NOT NULL AUTO_INCREMENT,
   `comment_content` VARCHAR(250) NOT NULL,
   `comment_date` DATETIME NOT NULL,
@@ -60,31 +61,31 @@ CREATE TABLE IF NOT EXISTS `cameo_db`.`COMMENT` (
   PRIMARY KEY (`id_comment`),
   CONSTRAINT `fk_comment_client`
     FOREIGN KEY (`client_id`)
-    REFERENCES `cameo_db`.`CLIENT` (`id_client`)
+    REFERENCES `neso0983_cameo_db2`.`CLIENT` (`id_client`)
     ON DELETE SET NULL
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_comment_article`
     FOREIGN KEY (`article_id`)
-    REFERENCES `cameo_db`.`ARTICLE` (`id_article`)
+    REFERENCES `neso0983_cameo_db2`.`ARTICLE` (`id_article`)
     ON DELETE CASCADE
     ON UPDATE NO ACTION);
 
-CREATE TABLE IF NOT EXISTS `cameo_db`.`contain` (
+CREATE TABLE IF NOT EXISTS `neso0983_cameo_db2`.`contain` (
   `product_id` INT NOT NULL,
   `collection_id` INT NOT NULL,
   PRIMARY KEY (`product_id`, `collection_id`),
   CONSTRAINT `fk_contain_product`
     FOREIGN KEY (`product_id`)
-    REFERENCES `cameo_db`.`PRODUCT` (`id_product`)
+    REFERENCES `neso0983_cameo_db2`.`PRODUCT` (`id_product`)
     ON DELETE CASCADE
     ON UPDATE CASCADE,
   CONSTRAINT `fk_contain_collection`
     FOREIGN KEY (`collection_id`)
-    REFERENCES `cameo_db`.`COLLECTION` (`id_collection`)
+    REFERENCES `neso0983_cameo_db2`.`COLLECTION` (`id_collection`)
     ON DELETE CASCADE
     ON UPDATE CASCADE);
 
-CREATE TABLE IF NOT EXISTS `cameo_db`.`booking` (
+CREATE TABLE IF NOT EXISTS `neso0983_cameo_db2`.`booking` (
   `client_id` INT NOT NULL,
   `activity_id` INT NOT NULL,
   `places_reserved` INT NOT NULL DEFAULT 1,
@@ -93,28 +94,32 @@ CREATE TABLE IF NOT EXISTS `cameo_db`.`booking` (
   PRIMARY KEY (`client_id`, `activity_id`),
   CONSTRAINT `fk_book_client`
     FOREIGN KEY (`client_id`)
-    REFERENCES `cameo_db`.`CLIENT` (`id_client`)
+    REFERENCES `neso0983_cameo_db2`.`CLIENT` (`id_client`)
     ON DELETE CASCADE
     ON UPDATE CASCADE,
   CONSTRAINT `fk_book_activity`
     FOREIGN KEY (`activity_id`)
-    REFERENCES `cameo_db`.`ACTIVITY` (`id_activity`)
+    REFERENCES `neso0983_cameo_db2`.`ACTIVITY` (`id_activity`)
     ON DELETE CASCADE
     ON UPDATE CASCADE);
 
-    CREATE TABLE IF NOT EXISTS `cameo_db`.`media` (
+CREATE TABLE IF NOT EXISTS `neso0983_cameo_db2`.`media` (
     `id_media` INT PRIMARY KEY AUTO_INCREMENT,
     `image_name` VARCHAR(100),
     `image_url` VARCHAR(255),
     `image_featured` BOOLEAN DEFAULT FALSE,
-    `image_weekly` BOOLEAN DEFAULT FALSE),
-    `video_url` VARCHAR(255),
-    `youtube_url` VARCHAR(255);
+    `image_weekly` BOOLEAN DEFAULT FALSE,
+    `youtube_url` VARCHAR(255));
 
-    CREATE TABLE IF NOT EXISTS `cameo_db`.`weekly` (
+CREATE TABLE IF NOT EXISTS `neso0983_cameo_db2`.`weekly` (
       `id_weekly` INT(1) PRIMARY KEY, 
       `weekly_name` VARCHAR(150), 
       `weekly_price` DECIMAL(5.2), 
       `weekly_filmtitle` VARCHAR(255), 
       `weekly_filmreal` VARCHAR(255), 
       `weekly_filmdate` VARCHAR(50));
+
+CREATE TABLE IF NOT EXISTS `neso0983_cameo_db2`.`admin` (`id` INT NOT NULL AUTO_INCREMENT, `name` VARCHAR(20) NOT NULL, `password` VARCHAR(255) NOT NULL, PRIMARY KEY (`id`));
+
+INSERT INTO `neso0983_cameo_db2`.`admin` (`id`, `name`, `password`) VALUES
+(1, 'admin', '$2y$10$vd7xZ5W6IZh24p0FAmgwgeK3MqbNBbt6.lhPZQZY4RgEsf20I1X9q');

@@ -97,7 +97,7 @@ class Booking {
       return $this->created;
     }
 
-    public function getUpdatedAt(): DateTime {
+    public function getUpdatedAt(): ?DateTime {
       return $this->updated;
     }
 

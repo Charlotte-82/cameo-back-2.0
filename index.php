@@ -1,7 +1,7 @@
 <?php
 
 require_once 'config-dev.php';
-// require_once 'config.php';
+// require_once 'config/config.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     header("Access-Control-Allow-Origin: " . CORS_ORIGIN);

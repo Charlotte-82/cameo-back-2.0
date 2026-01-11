@@ -10,7 +10,8 @@ class BookingController extends ParentController {
     private BookingService $service;
 
     public function __construct(PDO $db) {
-        $this->service = new BookingService($db);
+        $mailService = new MailService();
+        $this->service = new BookingService($db, $mailService);
     }
 
     /**
@@ -78,6 +79,15 @@ class BookingController extends ParentController {
 
         $id = $this->service->create($booking);
 
+        try {
+            $this->service->handleBookingEmails(
+                $data['client_id'],
+                $data
+            );
+        } catch (Exception $e) {
+            error_log("Erreur envoi email de réservation: " . $e->getMessage());
+        }
+
         http_response_code(201);
         $this->json(['message' => "Réservation créée."]);
 
@@ -122,7 +132,7 @@ class BookingController extends ParentController {
     }
 
     /**
-     * DELETE /booking/{iclient}/{activity}
+     * DELETE /booking/{client}/{activity}
      */
     public function delete(int $client, int $activity): void {
         $existing = $this->service->getBookingByIds($client, $activity);
@@ -132,7 +142,18 @@ class BookingController extends ParentController {
             return;
         }
 
+         $data = [
+            'client_id' => $client,
+            'activity_id' => $activity,
+            'places_reserved' => $existing->getPlaces()
+        ];
+
         $this->service->delete($client, $activity);
+        try {
+            $this->service->handleDeleteBookingEmails($client, $data);
+        } catch (Exception $e) {
+            error_log("Erreur envoi email d'annulation: " . $e->getMessage());
+        }
         http_response_code(204);
     }
 
@@ -140,12 +161,14 @@ class BookingController extends ParentController {
      * SERIALIZATION
      */
    private function serialize(Booking $b): array {
+    $updatedAt = $b->getUpdatedAt();
+    
     return [
         'client'   => $b->getBookingClient(),
         'activity' => $b->getBookingActivity(),
         'places'   => $b->getPlaces(),
         'created'  => $b->getCreatedAt()->format('c'),
-        'updated'  => $b->getUpdatedAt()->format('c'),
+        'updated'  => $updatedAt ? $updatedAt->format('c') : null,
     ];
 }
 
