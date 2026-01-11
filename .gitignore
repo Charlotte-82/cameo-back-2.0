@@ -1,12 +1,12 @@
 .env
 vendor/
-.env
 config-dev.php
 config-dev2.php
 config.php
 .htaccess
 .htaccess copy
-x prod config/
+dev config/
 test.php
 mdp.php
-config/config_db.php
+config/
+poubelle/
