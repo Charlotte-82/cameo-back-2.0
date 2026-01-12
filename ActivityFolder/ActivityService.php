@@ -32,8 +32,8 @@ class ActivityService {
             $stmt->execute([
                 ':title'  => $activity->getActivityTitle(),
                 ':type'   => $activity->getActivityType(),
-                ':start'       => $activity->getActivityStart(),
-                ':end'        => $activity->getActivityEnd(),
+                ':start'       => $activity->getActivityStart()->format('Y-m-d H:i:s'),
+                ':end'        => $activity->getActivityEnd()->format('Y-m-d H:i:s'),
                 ':places' => $activity->getActivityPlaces(),
                 ':price'  => $activity->getActivityPrice(),
                 ':description' => $activity->getActivityDescription(),
