@@ -1,12 +1,12 @@
 .env
 vendor/
 config-dev.php
-config-dev2.php
 config.php
 .htaccess
-.htaccess copy
 dev config/
-test.php
 mdp.php
 config/
-poubelle/
+config/config_db.php
+config/database.php
+MailingFolder/
+database scripts/
