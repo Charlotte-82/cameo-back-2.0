@@ -1,6 +1,6 @@
 <?php
 
-require_once 'config-dev.php';
+require_once 'dev config/config-dev.php';
 // require_once 'config/config.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {

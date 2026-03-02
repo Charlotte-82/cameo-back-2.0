@@ -13,6 +13,8 @@ class Article {
     private string $content;
     private string $author;
     private DateTime $date;
+    private string $image;
+    private ?string $tags;
 
 /**
  * Constructeur du modèle Article.
@@ -24,6 +26,8 @@ class Article {
         $this->setContent($data['article_content'] ?? null);
         $this->setAuthor($data['article_author'] ?? null);
         $this->setDate($data['article_date'] ?? null);
+        $this->setImage($data['article_image'] ?? null);
+        $this->setTags($data['article_tags'] ?? null);
     }
 
 /**
@@ -57,6 +61,15 @@ class Article {
         }
     }
 
+    public function setImage(?string $image): void {
+        if (!$image) throw new InvalidArgumentException("L'image de couverture de l'article est requise.");
+        $this->image = $image;
+    }
+
+    public function setTags(?string $tags): void {
+        $this->tags = $tags;
+    }
+
 /**
  * Getters que le service puisse faire des comparaisons.
  */
@@ -79,6 +92,14 @@ class Article {
 
     public function getArticleDate(): DateTime {
         return $this->date;
+    }
+
+    public function getArticleImage(): string {
+         return $this->image;
+    }
+
+    public function getArticleTags(): string {
+         return $this->tags;
     }
 }
 

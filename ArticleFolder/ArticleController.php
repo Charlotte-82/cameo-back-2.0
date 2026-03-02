@@ -60,11 +60,13 @@ class ArticleController extends ParentController {
 
         try {
             $article = new Article([
-                'id_article'          => 0,
-                'article_title'       => $data['title'] ?? null,
-                'article_content'       => $data['content'] ?? null,
-                'article_author'         => $data['author'] ?? null,
+                'id_article'        => 0,
+                'article_title'     => $data['title'] ?? null,
+                'article_content'   => $data['content'] ?? null,
+                'article_author'    => $data['author'] ?? null,
                 'article_date'      => $data['date'] ?? null,
+                'article_image'     => $data['cover_image'] ?? null,
+                'article_tags'      => $data['tags'] ?? null,
             ]);
 
             $id = $this->service->create($article);
@@ -98,9 +100,11 @@ class ArticleController extends ParentController {
             $article = new Article([
                 'id_article'          => $id,
                 'article_title'       => $data['title'] ?? $existing->getArticleTitle(),
-                'article_content'        => $data['content'] ?? $existing->getArticleContent(),
-                'article_author'       => $data['author'] ?? $existing->getArticleAuthor(),
-                'article_date'         => $data['date'] ?? $existing->getArticleDate(),
+                'article_content'     => $data['content'] ?? $existing->getArticleContent(),
+                'article_author'      => $data['author'] ?? $existing->getArticleAuthor(),
+                'article_date'        => $data['date'] ?? $existing->getArticleDate()->format('Y-m-d H:i:s'),
+                'article_image'       => $data['cover_image'] ?? $existing->getArticleImage(),
+                'article_tags'       => $data['tags'] ?? $existing->getArticleTags(),
             ]);
 
             $this->service->update($article);
@@ -133,11 +137,13 @@ class ArticleController extends ParentController {
      */
     private function serialize(Article $ar): array {
         return [
-            ':id'          => $ar->getArticleId(),
-            ':title'       => $ar->getArticleTitle(),
-            ':content'        => $ar->getArticleContent(),
-            ':author'       => $ar->getArticleAuthor(),
-            ':date'         => $ar->getArticleDate(),
+            'id'           => $ar->getArticleId(),
+            'title'        => $ar->getArticleTitle(),
+            'content'      => $ar->getArticleContent(),
+            'author'       => $ar->getArticleAuthor(),
+            'date'         => $ar->getArticleDate()->format('Y-m-d H:i:s'),
+            'cover_image'  => $ar->getArticleImage(),
+            'tags'         => $ar->getArticleTags(),
         ];
     }
 

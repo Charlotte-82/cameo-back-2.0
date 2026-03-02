@@ -25,15 +25,17 @@ class ArticleService {
 
             $stmt = $this->db->prepare("
                 INSERT INTO ARTICLE
-                (article_title, article_content, article_author, article_date)
-                VALUES (:title, :content, :author, :date)
+                (article_title, article_content, article_author, article_date, article_image, article_tags)
+                VALUES (:title, :content, :author, :date, :image, :tags)
             ");
 
             $stmt->execute([
                 ':title'  => $article->getArticleTitle(),
                 ':content'   => $article->getArticleContent(),
                 ':author'       => $article->getArticleAuthor(),
-                ':date'        => $article->getArticleDate()
+                ':date'        => $article->getArticleDate()->format('Y-m-d H:i:s'),
+                ':image'       => $article->getArticleImage(),
+                ':tags'       => $article->getArticleTags()
             ]);
 
             $articleId = (int)$this->db->lastInsertId();
@@ -65,16 +67,20 @@ class ArticleService {
                     article_title = :title,
                     article_content  = :content,
                     article_author = :author,
-                    article_date = :date
+                    article_date = :date,
+                    article_image = :image,
+                    article_tags = :tags
                 WHERE id_article= :id
             ");
 
             $success = $stmt->execute([
-                ':title' => $article->getArticleTitle(),
+                ':title'    => $article->getArticleTitle(),
                 ':content'  => $article->getArticleContent(),
-                ':author'      => $article->getArticleAuthor(),
-                ':date'       => $article->getArticleDate(),
-                ':id'        => $article->getArticleId(),
+                ':author'   => $article->getArticleAuthor(),
+                ':date'     => $article->getArticleDate()->format('Y-m-d H:i:s'),
+                ':image'    => $article->getArticleImage(),
+                ':tags'     => $article->getArticleTags(),
+                ':id'       => $article->getArticleId(),
             ]);
 
             $this->db->commit();
@@ -110,7 +116,7 @@ class ArticleService {
      */
     public function getArticleByAuthor(string $author): array { 
         $stmt = $this->db->prepare("SELECT * FROM ARTICLE WHERE article_author = :author");
-        $stmt->execute([':type' => $author]);
+        $stmt->execute([':author' => $author]);
 
         $articles = [];
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) { 
