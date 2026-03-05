@@ -17,6 +17,8 @@ class Client {
     /** @var int|null Identifiant d'un produit associé (= gâteau préféré) au client (clé étrangère) */
     private ?int $product_id;
     private string $password;
+    private int $is_verified;
+    private ?string $verification_token;
 
 /**
  * Constructeur du modèle Client.
@@ -33,6 +35,8 @@ class Client {
         $this->newsletter = (bool)($data['client_newsletter_agreement'] ?? false);
         $this->product_id = $data['product_id'] ?? null;
         $this->setPassword($data['client_password'] ?? null);
+        $this->is_verified = (int)($data['client_is_verified'] ?? 0);
+        $this->verification_token = $data['client_verification_token'] ?? null;
     }
 
 /**
@@ -59,7 +63,25 @@ class Client {
 
     public function setPassword(?string $password): void {
         if (!$password) throw new InvalidArgumentException("Le mot de passe est requis.");
+        
+        $regex = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{12,}$/';
+        
+        if (!preg_match($regex, $password)) {
+            throw new InvalidArgumentException("Le mot de passe doit contenir au moins 12 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.");
+        }
+        
         $this->password = $password;
+    }
+
+    public function setIsVerified(bool $status): void {
+        $this->is_verified = $status ? 1 : 0;
+    }
+
+    public function setVerificationToken(?string $token): void {
+        if ($token !== null && strlen($token) < 10) {
+            throw new InvalidArgumentException("Token de vérification invalide.");
+        }
+        $this->verification_token = $token;
     }
 
 /**
@@ -96,6 +118,14 @@ class Client {
 
     public function getPassword(): string {
         return $this->password;
+    }
+
+    public function isVerified(): bool {
+        return $this->is_verified === 1;
+    }
+
+    public function getVerificationToken(): ?string {
+        return $this->verification_token;
     }
 
 }

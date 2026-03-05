@@ -58,6 +58,10 @@ class ClientController extends ParentController {
     public function create(): void {
 
         $data = $this->getJsonBody();
+            if (!$this->service->verifyCaptcha($data['captchaToken'])) {
+            $this->error("Captcha invalide. Êtes-vous un robot ?", 403);
+            return;
+        }
         if (!$data) {
             return;
         }
@@ -75,15 +79,6 @@ class ClientController extends ParentController {
             ]);
 
             $id = $this->service->create($client);
-
-             try {
-            $this->service->handleCreationClientEmails(
-                $id,
-                $data
-            );
-        } catch (Exception $e) {
-            error_log("Erreur envoi email de création d'utilisateur: " . $e->getMessage());
-        }
 
             http_response_code(201);
             $this->json(['message' => "Utilisateur créé.", 'id' => $id]);
@@ -151,39 +146,6 @@ public function update(int $id, array $body): void {
     }
 }
 
-    // public function update(int $id): void {
-    //     $data = $this->getJsonBody();
-    //     if (!$data) {
-    //         return;
-    //     }
-
-    //     $existing = $this->service->getClientById($id);
-    //     if (!$existing) {
-    //         $this->error("Utilisateur introuvable.", 404);
-    //         return;
-    //     }
-
-    //     try {
-    //         $client = new Client([
-    //             'id_client'          => $id,
-    //             'client_firstname'   => $data['firstname'] ?? $existing->getFirstname(),
-    //             'client_lastname'    => $data['lastname'] ?? $existing->getLastname(),
-    //             'client_mail'        => $data['mail'] ?? $existing->getMail(),
-    //             'client_telephone'   => $data['tel'] ?? $existing->getTel(),
-    //             'client_newsletter_agreement' => $data['newsletter'] ?? $existing->getNewsletter(),
-    //             'product_id'         => $data['product_id'] ?? $existing->getFavoriteProductId(),
-    //             'client_password'    => $data['password'] ?? $existing->getPassword(),
-    //         ]);
-
-    //         $this->service->update($client);
-    //         $this->json(['message' => "Utilisateur mis à jour.", 'id' => $id]);
-
-    //     } catch (InvalidArgumentException $e) {
-    //         $this->error($e->getMessage(), 400);
-    //     } catch (Exception $e) {
-    //         $this->error($e->getMessage(), 500);
-    //     }
-    // }
 
     /**
      * DELETE /client/{id}

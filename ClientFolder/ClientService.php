@@ -32,24 +32,33 @@ class ClientService {
                 throw new InvalidArgumentException("Un client avec cet email existe déjà.");
             }
 
-            $stmt = $this->db->prepare("
-                INSERT INTO CLIENT
-                (client_firstname, client_lastname, client_mail, client_telephone, client_newsletter_agreement, product_id, client_password)
-                VALUES (:firstname, :lastname, :mail, :tel, :newsletter, :product_id, :password)
-            ");
+           // 1. Générer le token de vérification
+        $token = bin2hex(random_bytes(32));
 
-            $stmt->execute([
-                ':firstname'  => $client->getFirstname(),
-                ':lastname'   => $client->getLastname(),
-                ':mail'       => $client->getMail(),
-                ':tel'        => $client->getTel(),
-                ':newsletter' => $client->getNewsletter(),
-                ':product_id' => $client->getFavoriteProductId(),
-                ':password'   => password_hash($client->getPassword(), PASSWORD_DEFAULT),
-            ]);
+        // 2. Préparer la requête avec les nouvelles colonnes
+        $stmt = $this->db->prepare("
+            INSERT INTO CLIENT
+            (client_firstname, client_lastname, client_mail, client_telephone, 
+             client_newsletter_agreement, product_id, client_password, 
+             client_is_verified, client_verification_token)
+            VALUES (:firstname, :lastname, :mail, :tel, :newsletter, :product_id, :password, 0, :token)
+        ");
+
+        $stmt->execute([
+            ':firstname'  => $client->getFirstname(),
+            ':lastname'   => $client->getLastname(),
+            ':mail'       => $client->getMail(),
+            ':tel'        => $client->getTel(),
+            ':newsletter' => $client->getNewsletter(),
+            ':product_id' => $client->getFavoriteProductId(),
+            ':password'   => password_hash($client->getPassword(), PASSWORD_DEFAULT),
+            ':token'      => $token
+        ]);
 
             $clientId = (int)$this->db->lastInsertId();
             $this->db->commit();
+
+            $this->sendVerificationEmail($client->getMail(), $token, $client->getFirstname());
 
             return $clientId;
         } catch (Exception $e) {
@@ -256,6 +265,76 @@ public function getById(int $id): ?array {
         </html>
     ";
         $this->mailService->sendEmail("lecameo17@gmail.com", $subject, $body);
+    }
+
+    private function sendVerificationEmail(string $mail, string $token, string $firstname): void {
+        $subject = "Activez votre compte - Le Caméo";
+        // URL de ton API qui va traiter le clic
+        $activationUrl = BASE_URL . "/auth/verify-email?token=" . $token;
+
+        $body = "
+            <html>
+                <body style='font-family: Arial, sans-serif; color: #333;'>
+                    <div style='background-color: #ffdfb7; padding: 20px; border: 2px solid #000;'>
+                        <h2>Bienvenue au Caméo, {$firstname} !</h2>
+                        <p>Pour des raisons de sécurité, merci de confirmer votre adresse email en cliquant sur le bouton ci-dessous :</p>
+                        <p align='center'>
+                            <a href='{$activationUrl}' 
+                            style='background-color: #b21a00; color: white; padding: 15px 25px; text-decoration: none; border-radius: 5px; display: inline-block;'>
+                            ACTIVER MON COMPTE
+                            </a>
+                        </p>
+                        <p style='font-size: 11px;'>Si vous n'êtes pas à l'origine de cette inscription, vous pouvez ignorer ce mail.</p>
+                    </div>
+                </body>
+            </html>";
+
+        $this->mailService->sendEmail($mail, $subject, $body);
+    }
+
+    public function sendResetPasswordEmail(string $mail, string $token): void {
+        $subject = "Réinitialisation de votre mot de passe - Le Caméo";
+        $resetUrl = CORS_ORIGIN . "/reset-password?token=" . $token;
+
+        $body = "
+            <html>
+                <body style='background-color: #F5F5F5; padding: 20px; font-family: Arial, sans-serif;'>
+                    <table width='100%' cellspacing='0' cellpadding='0' align='center'>
+                        <tr>
+                            <td align='center'>
+                                <table width='600' cellspacing='0' cellpadding='0' style='background-color: #ffdfb7; padding: 30px; border: 2px solid #000;'>
+                                    <tr>
+                                        <td align='center'>
+                                            <h2 style='color: #b21a00;'>Demande de nouveau mot de passe</h2>
+                                            <p>Bonjour,</p>
+                                            <p>Vous avez demandé la réinitialisation de votre mot de passe pour votre compte <b>Le Caméo</b>.</p>
+                                            <p>Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe sécurisé :</p>
+                                            <p align='center' style='margin: 30px 0;'>
+                                                <a href='{$resetUrl}' 
+                                                style='background-color: #b21a00; color: white; padding: 15px 25px; text-decoration: none; border-radius: 5px; font-weight: bold;'>
+                                                RÉINITIALISER MON MOT DE PASSE
+                                                </a>
+                                            </p>
+                                            <p style='font-size: 12px; color: #666;'>Ce lien est valable pour une durée limitée. Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet email en toute sécurité.</p>
+                                            <hr style='border: 0; border-top: 1px solid #000; margin: 20px 0;'>
+                                            <p style='font-size: 11px;'>À très vite pour une pâtisserie ! 🍰</p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </body>
+            </html>";
+
+        $this->mailService->sendEmail($mail, $subject, $body);
+    }
+
+    public function verifyCaptcha($token) {
+        $secret = CAPTCHA; 
+        $response = file_get_contents("https://www.google.com/recaptcha/api/siteverify?secret=$secret&response=$token");
+        $result = json_decode($response);
+        return $result->success;
     }
 }
 ?>
