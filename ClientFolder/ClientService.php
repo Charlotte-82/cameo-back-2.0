@@ -146,7 +146,14 @@ public function getById(int $id): ?array {
         $stmt = $this->db->query("SELECT * FROM CLIENT ORDER BY client_lastname ASC");
         $clients = [];
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $clients[] = new Client($row);
+            // $clients[] = new Client($row);
+            try {
+                $clients[] = new Client($row);
+            } catch (InvalidArgumentException $e) {
+                // On ignore ce client s'il est mal formé au lieu de tout couper
+                error_log("Client ID " . $row['id_client'] . " invalide : " . $e->getMessage());
+                continue; 
+            }
         }
         return $clients;
     }
@@ -298,25 +305,25 @@ public function getById(int $id): ?array {
 
         $body = "
             <html>
-                <body style='background-color: #F5F5F5; padding: 20px; font-family: Arial, sans-serif;'>
+                <body style='background-color: #F5F5F5; padding: 1.5em; font-family: Arial, sans-serif;'>
                     <table width='100%' cellspacing='0' cellpadding='0' align='center'>
                         <tr>
                             <td align='center'>
-                                <table width='600' cellspacing='0' cellpadding='0' style='background-color: #ffdfb7; padding: 30px; border: 2px solid #000;'>
+                                <table width='600' cellspacing='0' cellpadding='0' style='background-color: #ffdfb7; padding: 2em; border: 0.2em solid #000;'>
                                     <tr>
                                         <td align='center'>
                                             <h2 style='color: #b21a00;'>Demande de nouveau mot de passe</h2>
                                             <p>Bonjour,</p>
                                             <p>Vous avez demandé la réinitialisation de votre mot de passe pour votre compte <b>Le Caméo</b>.</p>
                                             <p>Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe sécurisé :</p>
-                                            <p align='center' style='margin: 30px 0;'>
+                                            <p align='center' style='margin: 2.5em 0;'>
                                                 <a href='{$resetUrl}' 
-                                                style='background-color: #b21a00; color: white; padding: 15px 25px; text-decoration: none; border-radius: 5px; font-weight: bold;'>
+                                                style='background-color: #b21a00; color: white; padding: 1em 2em; text-decoration: none; border-radius: 0.5em; font-weight: bold;'>
                                                 RÉINITIALISER MON MOT DE PASSE
                                                 </a>
                                             </p>
                                             <p style='font-size: 12px; color: #666;'>Ce lien est valable pour une durée limitée. Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet email en toute sécurité.</p>
-                                            <hr style='border: 0; border-top: 1px solid #000; margin: 20px 0;'>
+                                            <hr style='border: 0; border-top: 1px solid #000; margin: 1.5em 0;'>
                                             <p style='font-size: 11px;'>À très vite pour une pâtisserie ! 🍰</p>
                                         </td>
                                     </tr>

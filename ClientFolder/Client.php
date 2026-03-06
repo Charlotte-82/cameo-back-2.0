@@ -28,13 +28,17 @@ class Client {
     public function __construct(array $data) {
         $this->id = $data['id_client'] ?? 0;
 
-        $this->setFirstname($data['client_firstname'] ?? null);
-        $this->setLastname($data['client_lastname'] ?? null);
-        $this->setMail($data['client_mail'] ?? null);
+        // $this->setFirstname($data['client_firstname'] ?? null);
+        // $this->setLastname($data['client_lastname'] ?? null);
+        // $this->setMail($data['client_mail'] ?? null);
+        $this->firstname = $data['client_firstname'] ?? '';
+        $this->lastname = $data['client_lastname'] ?? '';
+        $this->mail = $data['client_mail'] ?? '';
         $this->tel = $data['client_telephone'] ?? null;
         $this->newsletter = (bool)($data['client_newsletter_agreement'] ?? false);
         $this->product_id = $data['product_id'] ?? null;
-        $this->setPassword($data['client_password'] ?? null);
+        // $this->setPassword($data['client_password'] ?? null);
+        $this->password = $data['client_password'] ?? '';
         $this->is_verified = (int)($data['client_is_verified'] ?? 0);
         $this->verification_token = $data['client_verification_token'] ?? null;
     }
